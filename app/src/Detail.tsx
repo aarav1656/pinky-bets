@@ -178,6 +178,7 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
     const tokens = simOut.micro / 1e6;
     return { ...est, tokens, avgPrice: amount / tokens, minOutMicro: Math.floor(simOut.micro * 0.99), collect: tokens, profit: tokens - amount };
   }, [est, simOut, simKey, amount]);
+  const approx = !simOut || simOut.key !== simKey || simOut.micro <= 0;
   const bet = commit && vault ? betPayout(micro(vault.yesTotal), micro(vault.noTotal), side, amount > 0 ? amount : 0, vault.lpBps) : null;
   const invite = !!vault && vault.allowlistLen > 0 && !!hub.publicKey && !vault.allowlist.slice(0, vault.allowlistLen).some((k) => k.equals(hub.publicKey!));
   const tooSmall = commit ? !(amount >= 1) : !(amount > 0);
@@ -236,13 +237,13 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
           {stakeTotal > 0 && <div><dt>Pot right now</dt><dd className="mono">{money(stakeTotal)}</dd></div>}
         </>}
         {!commit && q && <>
-          <div><dt>You get</dt><dd className="mono">{q.tokens.toFixed(2)} {side.toUpperCase()} <small>tokens</small></dd></div>
+          <div><dt>You get</dt><dd className="mono">{approx ? "≈ " : ""}{q.tokens.toFixed(2)} {side.toUpperCase()} <small>tokens{approx ? ", exact figure from a live simulation when you tap Buy" : ""}</small></dd></div>
           <div><dt>Each pays 1.00 mUSDC if {side.toUpperCase()} wins, so you collect</dt><dd className="mono">{money(q.collect)}</dd></div>
           <div><dt>Profit if it lands</dt><dd className={"mono " + (q.profit >= 0 ? "up" : "down")}>{q.profit >= 0 ? "+" : "−"}{money(Math.abs(q.profit))}</dd></div>
           <div><dt>Average price paid</dt><dd className="mono">{(q.avgPrice * 100).toFixed(1)}¢</dd></div>
           <div><dt>Price impact</dt><dd className={"mono " + (q.impact > 0.05 ? "down" : "")}>{(q.impact * 100).toFixed(2)}%<small> · pool moves to {pct(q.priceAfter)}</small></dd></div>
           <div><dt>Fee (2%)</dt><dd className="mono">{money(q.fee)}</dd></div>
-          <div><dt>Slippage guard</dt><dd className="mono">min {(q.minOutMicro / 1e6).toFixed(2)} tokens</dd></div>
+          <div><dt>Slippage guard</dt><dd className="mono">{approx ? "1% under the simulated output" : "min " + (q.minOutMicro / 1e6).toFixed(2) + " tokens"}</dd></div>
         </>}
       </dl>
 

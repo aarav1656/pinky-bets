@@ -28,7 +28,7 @@ export function SolHelp() {
   return (
     <div className="solhelp" role="status">
       <b>This wallet needs a little devnet SOL for network fees.</b>
-      <p>Tap Get gas and Pinky sends a few thousandths of a devnet SOL, enough for your first trades.</p>
+      <p>Devnet SOL pays the network fees. Tap Get gas to ask for a drip, or send a few thousandths of devnet SOL to your address.</p>
       {gasMsg && <p className="note note-bad" role="status">{gasMsg}. Send a few thousandths of devnet SOL to your address, then Refresh.</p>}
       <div className="sheet-actions">
         <button type="button" className="btn btn-sec" onClick={async () => { try { await navigator.clipboard.writeText(pk); setCopied(true); } catch { /* clipboard blocked */ } }}>{copied ? "Address copied" : "Copy my address"}</button>
