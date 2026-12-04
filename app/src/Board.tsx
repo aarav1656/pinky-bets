@@ -24,8 +24,9 @@ export function Board() {
   const mAcc = useMarketAccounts(useMemo(() => houses.map((c) => c.pubkey), [houses.map((c) => c.pubkey).join(",")]));
   const vAcc = useVaultAccounts(useMemo(() => bets.map((c) => c.pubkey), [bets.map((c) => c.pubkey).join(",")]));
 
-  const liveHouses = houses.filter((c) => c.status === "open" || c.status === "launched");
-  const settled = list.filter((c) => c.status === "resolved" || c.status === "void" || c.status === "refund");
+  const openHouses = houses.filter((c) => c.status === "open" || c.status === "launched");
+  const liveHouses = openHouses.filter((c) => c.endTs > now);
+  const settled = [...openHouses.filter((c) => c.endTs <= now), ...list.filter((c) => c.status === "resolved" || c.status === "void" || c.status === "refund")];
   const mine = chat ? bets.filter((c) => c.chatId === chat) : bets;
   const openPots = mine.filter((c) => c.status === "open" || c.status === "launched");
   const featured = [...liveHouses].sort((a, b) => a.endTs - b.endTs)[0];
@@ -39,10 +40,10 @@ export function Board() {
   return (
     <div className="board">
       <section className="tabstrip" aria-label="On chain totals">
-        <div><b className="mono">{stats.data ? stats.data.wallets : "\u2013"}</b><span>wallets at the table</span></div>
-        <div><b className="mono">{stats.data ? stats.data.commits : "\u2013"}</b><span>pot stakes</span></div>
-        <div><b className="mono">{stats.data ? stats.data.swaps : "\u2013"}</b><span>live trades</span></div>
-        <div><b className="mono">{stats.data ? money(stats.data.volumeUsdc) : "\u2013"}</b><span>mUSDC through the till</span></div>
+        <div><b className="mono">{stats.data ? stats.data.wallets : "–"}</b><span>wallets at the table</span></div>
+        <div><b className="mono">{stats.data ? stats.data.commits : "–"}</b><span>pot stakes</span></div>
+        <div><b className="mono">{stats.data ? stats.data.swaps : "–"}</b><span>live trades</span></div>
+        <div><b className="mono">{stats.data ? money(stats.data.volumeUsdc) : "–"}</b><span>mUSDC through the till</span></div>
         <Link to="/stats" className="strip-link">Count it yourself</Link>
       </section>
 
@@ -64,7 +65,7 @@ export function Board() {
                 <h3 className="slip-title"><Link to={"/m/" + featured.pubkey}>{featured.name}</Link></h3>
                 <Rope p={priceOf(featured) ?? 0.5} yes={sideLabels(featured.descriptor).yes} no={sideLabels(featured.descriptor).no} />
                 <div className="slip-foot">
-                  <Stub to={featured.endTs} now={now} label={"until " + verb(featured)} />
+                  <Stub to={featured.endTs} now={now} label={"until " + verb(featured)} doneLabel="Called" />
                   <Link to={"/m/" + featured.pubkey} className="btn btn-red btn-big">Pull a side</Link>
                 </div>
               </div>
@@ -79,7 +80,7 @@ export function Board() {
                     <Link to={"/m/" + c.pubkey} className="tabline">
                       <span className="tl-name">{c.name}<em>{c.sourceLabel ?? sourceLabel(c.descriptor)}</em></span>
                       <span className="tl-rope">{p !== null ? <Rope p={p} size="sm" /> : <span className="tl-wait">reading chain</span>}</span>
-                      <span className="tl-price mono">{p !== null ? pct(p) : "\u2026"}</span>
+                      <span className="tl-price mono">{p !== null ? pct(p) : "…"}</span>
                       <Clock to={c.endTs} now={now} />
                     </Link>
                   </li>
@@ -116,15 +117,14 @@ export function Board() {
 
           {settled.length > 0 && (
             <>
-              <h2 className="rule-title"><span>Settled</span><small>every one links to its proof</small></h2>
+              <h2 className="rule-title"><span>Called</span><small>settled cards link to their proof</small></h2>
               <ul className="tabline-list settled">
                 {settled.slice(0, 12).map((c) => (
                   <li key={c.pubkey}>
-                    <Link to={"/proof/" + c.pubkey} className="tabline">
+                    <Link to={(c.status === "resolved" ? "/proof/" : "/m/") + c.pubkey} className="tabline">
                       <span className="tl-name">{c.name}<em>{c.sourceLabel ?? sourceLabel(c.descriptor)}</em></span>
-                      <span className="tl-rope" />
-                      <span className="tl-price"><Chip tone={c.status === "resolved" ? "good" : "warn"}>{c.status === "resolved" ? (c.winningSide ?? "").toUpperCase() + " took it" : c.status}</Chip></span>
-                      <span className="clock">proof</span>
+                      <span className="tl-price"><Chip tone={c.status === "resolved" ? "good" : "warn"}>{c.status === "resolved" ? (c.winningSide ?? "").toUpperCase() + " took it" : c.status === "open" || c.status === "launched" ? "awaiting the ruling" : c.status}</Chip></span>
+                      <span className="clock">{c.status === "resolved" ? "proof" : "slip"}</span>
                     </Link>
                   </li>
                 ))}
@@ -144,7 +144,7 @@ export function Board() {
                   <span className="rk mono">{i + 1}</span>
                   <span className="nm">{r.username ? "@" + r.username : short(r.pubkey)}</span>
                   <span className="dots" />
-                  <span className={"net mono " + (r.netUsdc >= 0 ? "up" : "down")}>{r.netUsdc >= 0 ? "+" : "\u2212"}{money(Math.abs(r.netUsdc))}</span>
+                  <span className={"net mono " + (r.netUsdc >= 0 ? "up" : "down")}>{r.netUsdc >= 0 ? "+" : "−"}{money(Math.abs(r.netUsdc))}</span>
                 </li>
               ))}
             </ol>

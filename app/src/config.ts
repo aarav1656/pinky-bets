@@ -3,6 +3,9 @@ import { PublicKey } from "@solana/web3.js";
 export const PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
 export const USDC_MINT = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
 
+/** Public devnet RPCs rate-limit shared IPs, so reads fail over down this list on 429 or a network error. */
+export const RPC_FALLBACKS = ["https://solana-devnet.api.onfinality.io/public"];
+
 export const cfg = {
   rpcUrl: (import.meta.env.VITE_RPC_URL as string | undefined) || "https://api.devnet.solana.com",
   faucetUrl: "https://pm-amm-devnet.vercel.app/api/faucet",

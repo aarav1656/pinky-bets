@@ -45,6 +45,10 @@ export interface Stats {
   feesUsdc: number;
   teamWallets: string[];
   computedFromChainAt: number | string;
+  slot?: number;
+  accounts?: number;
+  transactions?: number;
+  teamActionsExcluded?: number;
 }
 export interface LeaderRow { tgId: string; username: string | null; pubkey: string; netUsdc: number }
 export interface PricePoint { ts: number; price: number }
@@ -53,8 +57,8 @@ export class ApiError extends Error {
   constructor(public status: number, msg: string) { super(msg); }
 }
 
-async function get<T>(path: string): Promise<T> {
-  const r = await fetch(cfg.apiBase + path, { signal: AbortSignal.timeout(12000) });
+async function get<T>(path: string, timeoutMs = 12000): Promise<T> {
+  const r = await fetch(cfg.apiBase + path, { signal: AbortSignal.timeout(timeoutMs) });
   if (!r.ok) throw new ApiError(r.status, path + " " + r.status);
   const ct = r.headers.get("content-type") || "";
   if (!ct.includes("json")) throw new ApiError(502, path + " returned " + (ct || "no content type"));
@@ -66,7 +70,7 @@ export const api = {
   prices: (market: string, since = 0) => get<PricePoint[]>("/api/prices/" + market + "?since=" + since),
   score: (league: string, eventId: string) => get<Score>("/api/score?league=" + encodeURIComponent(league) + "&eventId=" + encodeURIComponent(eventId)),
   proof: (pubkey: string) => get<Proof>("/api/proof/" + pubkey),
-  stats: () => get<Stats>("/api/stats"),
+  stats: () => get<Stats>("/api/stats", 60000),
   leaderboard: (chat?: string | null) => get<LeaderRow[]>("/api/leaderboard" + (chat ? "?chat=" + encodeURIComponent(chat) : "")),
   async link(initData: string, pubkey: string): Promise<boolean> {
     const r = await fetch(cfg.apiBase + "/api/link", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ initData, pubkey }) });

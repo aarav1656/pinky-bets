@@ -11,7 +11,7 @@ export function WalletChip({ onOpen }: { onOpen(): void }) {
     <button type="button" className="walletchip" onClick={onOpen} aria-label="Open wallet">
       <span className="wc-tag">{h.mode === "burner" ? "Burner" : h.adapter.connectedName ?? "Wallet"}</span>
       <span className="wc-bal mono">
-        {h.status === "funding" ? "funding\u2026" : h.balances ? money(h.balances.usdc) : h.status === "error" ? "rpc busy" : pk ? "\u2026" : "no wallet"}
+        {h.status === "funding" ? "funding…" : h.balances ? money(h.balances.usdc) : h.status === "error" ? "rpc busy" : pk ? "…" : "no wallet"}
         <small> mUSDC</small>
       </span>
     </button>
@@ -62,7 +62,7 @@ export function WalletSheet({ onClose }: { onClose(): void }) {
             {detected.length === 0 && <p className="note">No Phantom or Solflare is installed in this browser. Switch to the burner, it signs without a popup.</p>}
             {detected.map((w) => (
               <button type="button" key={w.adapter.name} className="btn btn-sec walletbtn" onClick={() => h.adapter.pick(w.adapter.name)} disabled={h.adapter.connecting}>
-                <img src={w.adapter.icon} alt="" width="20" height="20" /> {h.adapter.connecting ? "Connecting\u2026" : "Connect " + w.adapter.name}
+                <img src={w.adapter.icon} alt="" width="20" height="20" /> {h.adapter.connecting ? "Connecting…" : "Connect " + w.adapter.name}
               </button>
             ))}
           </div>
@@ -71,15 +71,15 @@ export function WalletSheet({ onClose }: { onClose(): void }) {
         {pk && (
           <dl className="ledger">
             <div><dt>Address</dt><dd className="mono"><a href={acctUrl(pk)} target="_blank" rel="noopener">{short(pk, 6)}</a> <button type="button" className="linkbtn" onClick={() => copy(pk, "Address")}>copy</button></dd></div>
-            <div><dt>mUSDC</dt><dd className="mono">{h.balances ? money(h.balances.usdc) : "\u2026"}</dd></div>
-            <div><dt>SOL for fees</dt><dd className="mono">{h.balances ? h.balances.sol.toFixed(4) : "\u2026"}</dd></div>
-            {tg.inside && <div><dt>Telegram</dt><dd>{h.linked ? "linked to this wallet" : "linking\u2026"}</dd></div>}
+            <div><dt>mUSDC</dt><dd className="mono">{h.balances ? money(h.balances.usdc) : "…"}</dd></div>
+            <div><dt>SOL for fees</dt><dd className="mono">{h.balances ? h.balances.sol.toFixed(4) : "…"}</dd></div>
+            {tg.inside && <div><dt>Telegram</dt><dd>{h.linked ? "linked to this wallet" : "linking…"}</dd></div>}
           </dl>
         )}
 
         {h.error && <p className="note note-bad">{h.error}</p>}
         <div className="sheet-actions">
-          <button type="button" className="btn btn-red" onClick={claim} disabled={busy || !pk}>{busy ? "Asking the faucet\u2026" : "Get 1,000 mUSDC"}</button>
+          <button type="button" className="btn btn-red" onClick={claim} disabled={busy || !pk}>{busy ? "Asking the faucet…" : "Get 1,000 mUSDC"}</button>
           <button type="button" className="btn btn-sec" onClick={() => h.refresh()} disabled={!pk}>Refresh balances</button>
         </div>
 

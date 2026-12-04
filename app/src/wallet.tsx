@@ -108,7 +108,10 @@ function Inner({ children }: { children: ReactNode }) {
     return () => { dead = true; };
   }, []);
 
-  const publicKey = mode === "burner" ? kp?.publicKey ?? null : w.publicKey ?? null;
+  // Keypair.publicKey builds a new object on every read, so pin it or every effect below re-fires each render.
+  const burnerPk = useMemo(() => kp?.publicKey ?? null, [kp]);
+  const adapterPk = w.publicKey;
+  const publicKey = useMemo(() => (mode === "burner" ? burnerPk : adapterPk ?? null), [mode, burnerPk, adapterPk]);
 
   const client = useMemo(() => {
     if (mode === "burner" && kp) return PmAmmClient.fromProvider(new AnchorProvider(connection, signerFor(kp), { commitment: "confirmed" }), PROGRAM_ID, USDC_MINT);
@@ -168,11 +171,11 @@ function Inner({ children }: { children: ReactNode }) {
 
   // Inside Telegram: link this wallet to the Telegram user once it is ready.
   useEffect(() => {
-    if (!tg.inside || !publicKey || status !== "ready") return;
+    if (!tg.inside || !publicKey) return;
     const k = "pinky_linked_" + publicKey.toBase58();
     if (sessionStorage.getItem(k)) { setLinked(true); return; }
     api.link(tg.initData, publicKey.toBase58()).then((ok) => { if (ok) { sessionStorage.setItem(k, "1"); setLinked(true); } }).catch(() => {});
-  }, [publicKey, status]);
+  }, [publicKey]);
 
   // Adapter flow: select a wallet, then connect once the adapter is attached.
   const wantConnect = useRef(false);

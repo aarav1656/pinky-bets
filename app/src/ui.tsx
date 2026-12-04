@@ -19,8 +19,8 @@ export function Rope({ p, yes, no, size = "lg" }: { p: number; yes?: ReactNode; 
       </div>
       {size === "lg" && (
         <div className="rope-ends">
-          <div className="end end-yes"><b>YES</b><span>{yes}</span></div>
-          <div className="end end-no"><b>NO</b><span>{no}</span></div>
+          <div className="end end-yes"><b>YES</b>{yes ? <span>{yes}</span> : null}</div>
+          <div className="end end-no"><b>NO</b>{no ? <span>{no}</span> : null}</div>
         </div>
       )}
     </div>

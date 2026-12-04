@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PublicKey } from "@solana/web3.js";
+
+const validKeys = (pks: string[]) => pks.filter((p) => { try { new PublicKey(p); return true; } catch { return false; } });
 import type { MarketAccount, BetVaultAccount } from "@pm-amm/sdk";
 import { api, type Card, type LeaderRow, type Stats } from "./api";
 import { fetchMarkets, fetchVaults, nowSecs } from "./chain";
@@ -49,16 +51,16 @@ export const useLeaderboard = (chat: string | null) => usePoll<LeaderRow[]>(() =
 export function useMarketAccounts(pks: string[]) {
   const key = pks.join(",");
   return usePoll<Record<string, MarketAccount | null>>(async () => {
-    const list = pks.map((p) => new PublicKey(p));
-    const rows = await fetchMarkets(list);
-    return Object.fromEntries(pks.map((p, i) => [p, rows[i]]));
+    const ok = validKeys(pks);
+    const rows = await fetchMarkets(ok.map((p) => new PublicKey(p)));
+    return Object.fromEntries(ok.map((p, i) => [p, rows[i]]));
   }, 8000, [key]);
 }
 export function useVaultAccounts(pks: string[]) {
   const key = pks.join(",");
   return usePoll<Record<string, BetVaultAccount | null>>(async () => {
-    const list = pks.map((p) => new PublicKey(p));
-    const rows = await fetchVaults(list);
-    return Object.fromEntries(pks.map((p, i) => [p, rows[i]]));
+    const ok = validKeys(pks);
+    const rows = await fetchVaults(ok.map((p) => new PublicKey(p)));
+    return Object.fromEntries(ok.map((p, i) => [p, rows[i]]));
   }, 8000, [key]);
 }

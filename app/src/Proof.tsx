@@ -27,7 +27,7 @@ export function ProofPage({ pubkey }: { pubkey: string }) {
 
   return (
     <div className="detail">
-      <Link to={"/m/" + pubkey} className="back">\u2190 back to the slip</Link>
+      <Link to={"/m/" + pubkey} className="back">← back to the slip</Link>
       <article className="slip-wrap">
         <div className="slip slip-feature">
           <div className="slip-top">

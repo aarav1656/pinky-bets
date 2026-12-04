@@ -64,5 +64,5 @@ export function useCardState(pubkey: string): CardState {
       else phase = now < v.commitEndTs.toNumber() ? "commit" : "waiting";
     }
   }
-  return { pubkey, card, kind: d?.kind ?? hint, vault: d?.vault ?? null, marketPk: d?.marketPk ?? null, market: d?.market ?? null, view, phase, winning, loaded: raw.loaded && (cards.loaded || !!d), error: d ? null : raw.error, reload: raw.reload };
+  return { pubkey, card, kind: d?.kind ?? hint, vault: d?.vault ?? null, marketPk: d?.marketPk ?? null, market: d?.market ?? null, view, phase, winning, loaded: !!d || (raw.loaded && !!raw.error), error: d ? null : raw.error, reload: raw.reload };
 }

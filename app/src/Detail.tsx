@@ -18,16 +18,17 @@ function errText(e: unknown): string {
   const m = mapAnchorError(e);
   if (m) return m.msg ? m.name + ": " + m.msg : m.name;
   const s = String((e as Error)?.message ?? e);
+  if (/429|Too Many Requests|rate limit/i.test(s)) return "The public devnet RPC is rate limiting right now. Nothing was sent, tap again in a few seconds.";
   if (/User rejected|rejected the request/i.test(s)) return "Cancelled in the wallet.";
   if (/insufficient lamports|0x1\b|Attempt to debit/i.test(s)) return "Not enough devnet SOL for fees. Open the wallet and ask the faucet.";
-  return s.length > 220 ? s.slice(0, 220) + "\u2026" : s;
+  return s.length > 220 ? s.slice(0, 220) + "…" : s;
 }
 
 export function Detail({ pubkey }: { pubkey: string }) {
   const s = useCardState(pubkey);
   const now = useNow();
-  if (!s.loaded && !s.kind) return <div className="slip-wrap"><div className="slip skeleton">Reading the account from devnet\u2026</div></div>;
-  if (!s.kind) return <Empty title="Nothing on chain at this address">{s.error ?? "Check the link."}</Empty>;
+  if (!s.loaded) return <div className="slip-wrap"><div className="slip skeleton">Reading the account from devnet…</div></div>;
+  if (!s.kind || !s.phase) return <Empty title="Nothing on chain at this address">{s.error ?? "Check the link."}</Empty>;
   return <Slip s={s} now={now} />;
 }
 
@@ -35,7 +36,7 @@ function Slip({ s, now }: { s: CardState; now: number }) {
   const hub = useHub();
   const { card, vault, view, phase, kind } = s;
   const d = card?.descriptor ?? null;
-  const labels = d ? sideLabels(d) : { yes: "YES", no: "NO" };
+  const labels = d ? sideLabels(d) : { yes: "", no: "" };
   const name = card?.name ?? (vault ? nameOf(vault.name) : view?.name ?? "Untitled");
   const yesT = vault ? micro(vault.yesTotal) : 0, noT = vault ? micro(vault.noTotal) : 0;
   const price = s.winning === "yes" ? 1 : s.winning === "no" ? 0 : view && phase !== "commit" && phase !== "waiting" ? view.price : yesT + noT > 0 ? yesT / (yesT + noT) : 0.5;
@@ -47,7 +48,9 @@ function Slip({ s, now }: { s: CardState; now: number }) {
 
   return (
     <div className="detail">
-      <Link to="/" className="back">\u2190 the bar</Link>
+      <Link to="/" className="back">← the bar</Link>
+      <div className="detail-grid">
+      <div className="dg-main">
       <article className="slip-wrap">
         <div className="slip slip-feature">
           <div className="slip-top">
@@ -58,7 +61,7 @@ function Slip({ s, now }: { s: CardState; now: number }) {
             </span>
           </div>
           <h1 className="slip-title">{name}</h1>
-          <Rope p={price} yes={kind === "bet" && phase === "commit" ? labels.yes + " \u00b7 " + money(yesT) : labels.yes} no={kind === "bet" && phase === "commit" ? labels.no + " \u00b7 " + money(noT) : labels.no} />
+          <Rope p={price} yes={kind === "bet" && phase === "commit" ? labels.yes + " · " + money(yesT) : labels.yes} no={kind === "bet" && phase === "commit" ? labels.no + " · " + money(noT) : labels.no} />
           {s.winning && <div className="verdict"><Stamp tone="good" tilt={-5}>{s.winning.toUpperCase()} took it</Stamp></div>}
           <div className="slip-foot">
             {phase === "resolved" || phase === "void" || phase === "refund" ? null : <Stub to={stubAt} now={now} label={stubLabel} doneLabel={phase === "waiting" ? "Launching" : "Called"} />}
@@ -76,16 +79,20 @@ function Slip({ s, now }: { s: CardState; now: number }) {
 
       {d?.kind === "sports" && <ScorePanel d={d} />}
       {kind === "bet" && vault && <PotPanel s={s} yesT={yesT} noT={noT} labels={labels} />}
-      {(phase === "commit" || phase === "trading") && <StakePanel s={s} labels={labels} />}
-      {phase === "waiting" && <Empty title="The pot has closed">The keeper launches the market once both sides are in, or opens refunds if the pot cannot launch.</Empty>}
-      {phase === "closed" && <Empty title="Trading is closed">The result is being read from the source. Claims open as soon as it settles.</Empty>}
       {s.marketPk && (
         <section className="panel">
           <h2 className="rule-title"><span>Price since open</span><small>sampled by the keeper every minute</small></h2>
           <PriceLine points={prices.data ?? []} live={view && !view.resolved ? view.price : null} />
         </section>
       )}
+      </div>
+      <div className="dg-side">
+      {(phase === "commit" || phase === "trading") && <StakePanel s={s} labels={labels} />}
+      {phase === "waiting" && <Empty title="The pot has closed">The keeper launches the market once both sides are in, or opens refunds if the pot cannot launch.</Empty>}
+      {phase === "closed" && <Empty title="Trading is closed">The result is being read from the source. Claims open as soon as it settles.</Empty>}
       <PositionPanel s={s} labels={labels} />
+      </div>
+      </div>
     </div>
   );
 }
@@ -104,7 +111,7 @@ function ScorePanel({ d }: { d: Extract<NonNullable<Card["descriptor"]>, { kind:
             <div key={t.id} className={"team" + (t.winner ? " won" : "") + (String(t.id) === String(d.pickTeamId) ? " picked" : "")}>
               <span className="abbr">{t.abbr}</span>
               <b className="mono pts">{t.score}</b>
-              <small>{t.name}{String(t.id) === String(d.pickTeamId) ? " \u00b7 your pick" : ""}</small>
+              <small>{t.name}{String(t.id) === String(d.pickTeamId) ? " · your pick" : ""}</small>
             </div>
           ))}
         </div>
@@ -180,10 +187,10 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
 
   return (
     <section className="panel stake">
-      <h2 className="rule-title"><span>{commit ? "Put your stake in the pot" : "Take a side"}</span><small>{commit ? "stakes lock until the market launches" : "2% fee on every buy, quoted below"}</small></h2>
+      <h2 className="rule-title"><span>{commit ? "Put your stake in the pot" : "Take a side"}</span><small>{commit ? "stakes lock until the market launches" : "2% fee per buy"}</small></h2>
       <div className="sidepick" role="radiogroup" aria-label="Side">
-        <button type="button" role="radio" aria-checked={side === "yes"} className={"side side-yes" + (side === "yes" ? " on" : "")} onClick={() => setSide("yes")}><b>YES</b><span>{labels.yes}</span></button>
-        <button type="button" role="radio" aria-checked={side === "no"} className={"side side-no" + (side === "no" ? " on" : "")} onClick={() => setSide("no")}><b>NO</b><span>{labels.no}</span></button>
+        <button type="button" role="radio" aria-checked={side === "yes"} className={"side side-yes" + (side === "yes" ? " on" : "")} onClick={() => setSide("yes")}><b>YES</b>{labels.yes && <span>{labels.yes}</span>}</button>
+        <button type="button" role="radio" aria-checked={side === "no"} className={"side side-no" + (side === "no" ? " on" : "")} onClick={() => setSide("no")}><b>NO</b>{labels.no && <span>{labels.no}</span>}</button>
       </div>
       <div className="chips" role="group" aria-label="Amount in mUSDC">
         {CHIPS.map((c) => <button type="button" key={c} className={"amt" + (custom === "" && amt === c ? " on" : "")} onClick={() => { setAmt(c); setCustom(""); }}><span className="mono">{c}</span><small>mUSDC</small></button>)}
@@ -193,17 +200,17 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
       <dl className="ledger quote">
         {commit && bet && <>
           <div><dt>If {side.toUpperCase()} wins you collect</dt><dd className="mono">{money(bet.win)} <small>mUSDC</small></dd></div>
-          <div><dt>Profit on {money(amount || 0)}</dt><dd className={"mono " + (bet.profit >= 0 ? "up" : "down")}>{bet.profit >= 0 ? "+" : "\u2212"}{money(Math.abs(bet.profit))}</dd></div>
+          <div><dt>Profit on {money(amount || 0)}</dt><dd className={"mono " + (bet.profit >= 0 ? "up" : "down")}>{bet.profit >= 0 ? "+" : "−"}{money(Math.abs(bet.profit))}</dd></div>
           <div><dt>Odds the pot launches at</dt><dd className="mono">{pct(bet.oddsYes)} YES</dd></div>
-          <div><dt>If it goes the other way</dt><dd className="mono down">\u2212{money(amount || 0)}</dd></div>
+          <div><dt>If it goes the other way</dt><dd className="mono down">−{money(amount || 0)}</dd></div>
           {stakeTotal > 0 && <div><dt>Pot right now</dt><dd className="mono">{money(stakeTotal)}</dd></div>}
         </>}
         {!commit && q && <>
           <div><dt>You get</dt><dd className="mono">{q.tokens.toFixed(2)} {side.toUpperCase()} <small>tokens</small></dd></div>
           <div><dt>Each pays 1.00 mUSDC if {side.toUpperCase()} wins, so you collect</dt><dd className="mono">{money(q.collect)}</dd></div>
-          <div><dt>Profit if it lands</dt><dd className={"mono " + (q.profit >= 0 ? "up" : "down")}>{q.profit >= 0 ? "+" : "\u2212"}{money(Math.abs(q.profit))}</dd></div>
-          <div><dt>Average price paid</dt><dd className="mono">{(q.avgPrice * 100).toFixed(1)}\u00a2</dd></div>
-          <div><dt>Price impact</dt><dd className={"mono " + (q.impact > 0.05 ? "down" : "")}>{(q.impact * 100).toFixed(2)}%<small> \u00b7 pool moves to {pct(q.priceAfter)}</small></dd></div>
+          <div><dt>Profit if it lands</dt><dd className={"mono " + (q.profit >= 0 ? "up" : "down")}>{q.profit >= 0 ? "+" : "−"}{money(Math.abs(q.profit))}</dd></div>
+          <div><dt>Average price paid</dt><dd className="mono">{(q.avgPrice * 100).toFixed(1)}¢</dd></div>
+          <div><dt>Price impact</dt><dd className={"mono " + (q.impact > 0.05 ? "down" : "")}>{(q.impact * 100).toFixed(2)}%<small> · pool moves to {pct(q.priceAfter)}</small></dd></div>
           <div><dt>Fee (2%)</dt><dd className="mono">{money(q.fee)}</dd></div>
           <div><dt>Slippage guard</dt><dd className="mono">min {(q.minOutMicro / 1e6).toFixed(2)} tokens</dd></div>
         </>}
@@ -212,7 +219,7 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
       {invite && <p className="note note-bad">This pot is invite-only and this wallet is not on the list.</p>}
       {broke && !noClient && <p className="note note-bad">You hold {money(have)} mUSDC. Open the wallet and take 1,000 from the faucet.</p>}
       <SwearButton
-        label={(commit ? "Pinky swear " : "Buy ") + side.toUpperCase() + " \u00b7 " + money(amount || 0) + " mUSDC"}
+        label={(commit ? "Pinky swear " : "Buy ") + side.toUpperCase() + " · " + money(amount || 0) + " mUSDC"}
         disabled={noClient || tooSmall || broke || invite || (!commit && !q)}
         busy={busy}
         onSwear={seal}
@@ -264,22 +271,22 @@ export function PositionPanel({ s, labels }: { s: CardState; labels: { yes: stri
   return (
     <section className="panel position">
       <h2 className="rule-title"><span>Your slip</span><small>{hub.mode === "burner" ? "burner wallet" : hub.adapter.connectedName}</small></h2>
-      {!p && !pos.error && <p className="note">Reading your balances\u2026</p>}
+      {!p && !pos.error && <p className="note">Reading your balances…</p>}
       {p && held === 0 && <p className="note">You have nothing riding on this one yet.</p>}
       {p && held > 0 && (
         <dl className="ledger">
           {(p.betYes > 0 || p.betNo > 0) && <div><dt>Pot stake</dt><dd className="mono">{p.betYes > 0 && <>{money(p.betYes)} on YES</>}{p.betNo > 0 && <>{money(p.betNo)} on NO</>}</dd></div>}
-          {p.yes > 0 && <div><dt>YES tokens ({labels.yes})</dt><dd className="mono">{p.yes.toFixed(2)}</dd></div>}
-          {p.no > 0 && <div><dt>NO tokens ({labels.no})</dt><dd className="mono">{p.no.toFixed(2)}</dd></div>}
+          {p.yes > 0 && <div><dt>YES tokens{labels.yes ? " (" + labels.yes + ")" : ""}</dt><dd className="mono">{p.yes.toFixed(2)}</dd></div>}
+          {p.no > 0 && <div><dt>NO tokens{labels.no ? " (" + labels.no + ")" : ""}</dt><dd className="mono">{p.no.toFixed(2)}</dd></div>}
           {win && v && myWinStake > 0 && <div><dt>Your share of the pot</dt><dd className="mono up">{money(betShare)}</dd></div>}
           {win && tokenWin > 0 && <div><dt>Winning tokens pay 1:1</dt><dd className="mono up">{money(tokenWin)}</dd></div>}
           {win && held > 0 && myWinStake === 0 && tokenWin === 0 && <div><dt>Result</dt><dd className="mono down">this one went the other way</dd></div>}
         </dl>
       )}
       <div className="sheet-actions">
-        {canBet && <button type="button" className="btn btn-red btn-big" disabled={!!busy || !c} onClick={() => run("bet", () => c!.send.claimBet(new PublicKey(s.pubkey)))}>{busy === "bet" ? "Claiming\u2026" : phase === "void" ? "Take my stake back" : "Claim my share"}</button>}
-        {canTok && <button type="button" className="btn btn-red btn-big" disabled={!!busy || !c} onClick={() => run("tok", () => c!.send.claimWinnings(new PublicKey(s.marketPk!)))}>{busy === "tok" ? "Claiming\u2026" : "Claim winning tokens"}</button>}
-        {canRefund && <button type="button" className="btn btn-red btn-big" disabled={!!busy || !c} onClick={() => run("refund", () => c!.send.refundBet(new PublicKey(s.pubkey)))}>{busy === "refund" ? "Refunding\u2026" : "Refund my stake"}</button>}
+        {canBet && <button type="button" className="btn btn-red btn-big" disabled={!!busy || !c} onClick={() => run("bet", () => c!.send.claimBet(new PublicKey(s.pubkey)))}>{busy === "bet" ? "Claiming…" : phase === "void" ? "Take my stake back" : "Claim my share"}</button>}
+        {canTok && <button type="button" className="btn btn-red btn-big" disabled={!!busy || !c} onClick={() => run("tok", () => c!.send.claimWinnings(new PublicKey(s.marketPk!)))}>{busy === "tok" ? "Claiming…" : "Claim winning tokens"}</button>}
+        {canRefund && <button type="button" className="btn btn-red btn-big" disabled={!!busy || !c} onClick={() => run("refund", () => c!.send.refundBet(new PublicKey(s.pubkey)))}>{busy === "refund" ? "Refunding…" : "Refund my stake"}</button>}
       </div>
       {err && <p className="note note-bad" role="alert">{err}</p>}
       {sig && <p className="note note-good" role="status">Done. <TxLink sig={sig} /></p>}

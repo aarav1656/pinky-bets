@@ -2,9 +2,26 @@ import { Connection, PublicKey, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { PmAmmClient, solscanTxUrl, solscanAccountUrl, type MarketAccount, type BetVaultAccount, type BetPositionAccount } from "@pm-amm/sdk";
 import { i80f48ToNumber, priceFromReserves, estimateSwapOutput, phi, capitalPhi, phiInv } from "@pm-amm/sdk/math";
-import { cfg, PROGRAM_ID, USDC_MINT } from "./config";
+import { cfg, PROGRAM_ID, RPC_FALLBACKS, USDC_MINT } from "./config";
 
-export const connection = new Connection(cfg.rpcUrl, { commitment: "confirmed" });
+let primary = 0;
+/** fetch for web3.js: try the RPC list starting from the last one that answered, move on at 429 or network failure. */
+const failoverFetch: typeof fetch = async (input, init) => {
+  const urls = [cfg.rpcUrl, ...RPC_FALLBACKS];
+  let last: Response | Error | null = null;
+  for (let k = 0; k < urls.length; k++) {
+    const i = (primary + k) % urls.length;
+    try {
+      const r = await fetch(urls[i], init);
+      if (r.status === 429 || r.status >= 500) { last = r; continue; }
+      primary = i;
+      return r;
+    } catch (e) { last = e as Error; }
+  }
+  if (last instanceof Response) return last;
+  throw last ?? new Error("no RPC reachable");
+};
+export const connection = new Connection(cfg.rpcUrl, { commitment: "confirmed", fetch: failoverFetch });
 export const reader = PmAmmClient.readOnly(connection, PROGRAM_ID, USDC_MINT);
 export const txUrl = (sig: string) => solscanTxUrl(sig, "devnet");
 export const acctUrl = (a: string) => solscanAccountUrl(a, "devnet");
@@ -22,7 +39,7 @@ export async function retry<T>(fn: () => Promise<T>, tries = 5): Promise<T> {
 }
 
 export const nowSecs = () => Math.floor(Date.now() / 1000);
-export const short = (s: string, n = 4) => (s.length > 2 * n + 1 ? s.slice(0, n) + "\u2026" + s.slice(-n) : s);
+export const short = (s: string, n = 4) => (s.length > 2 * n + 1 ? s.slice(0, n) + "…" + s.slice(-n) : s);
 export const nameOf = (n: number[]) => new TextDecoder().decode(Uint8Array.from(n)).replace(/\0+$/, "");
 export const micro = (bn: { toString(): string }) => Number(bn.toString()) / 1e6;
 export const money = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
