@@ -199,7 +199,7 @@ function Inner({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!publicKey) return;
-    const t = setInterval(() => { refresh().catch(() => {}); }, 20000);
+    const t = setInterval(() => { refresh().catch(() => {}); }, 30000);
     return () => clearInterval(t);
   }, [publicKey, refresh]);
 

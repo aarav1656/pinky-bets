@@ -30,12 +30,14 @@ export function usePoll<T>(fn: () => Promise<T>, ms: number, deps: unknown[]): P
   useEffect(() => {
     let dead = false;
     let fails = 0;
+    let loadedOnce = false;
     let t: ReturnType<typeof setTimeout> | null = null;
     setLoaded(false);
     const run = async () => {
+      if (typeof document !== "undefined" && document.hidden && ms > 0 && loadedOnce) { t = setTimeout(run, ms); return; } // no polling from a hidden tab
       try { const d = await fnRef.current(); fails = 0; if (!dead) { setData(d); setError(null); } }
       catch (e) { fails++; if (!dead) setError(String((e as Error)?.message ?? e)); }
-      finally { if (!dead) setLoaded(true); }
+      finally { loadedOnce = true; if (!dead) setLoaded(true); }
       // Next poll: the base period, doubled per consecutive failure (cap 2 min), with jitter so tabs never sync up.
       if (!dead && ms > 0) t = setTimeout(run, Math.min(ms * 2 ** fails, 120000) * (0.8 + Math.random() * 0.4));
     };

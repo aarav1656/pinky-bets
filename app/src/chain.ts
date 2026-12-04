@@ -41,12 +41,12 @@ export async function confirmByPolling(signature: string, timeoutMs = 60_000): P
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** The public devnet RPC rate-limits: back off on transient failures. */
-export async function retry<T>(fn: () => Promise<T>, tries = 5): Promise<T> {
+export async function retry<T>(fn: () => Promise<T>, tries = 8): Promise<T> {
   for (let i = 1; ; i++) {
     try { return await fn(); } catch (e) {
       const msg = String((e as Error)?.message ?? e);
       if (i >= tries || !/429|Too Many|rate limit|fetch failed|Failed to fetch|NetworkError|timed out|503|502|Blockhash not found/i.test(msg)) throw e;
-      await sleep(1200 * i);
+      await sleep(Math.min(1200 * i, 6000) * (0.8 + Math.random() * 0.4));
     }
   }
 }

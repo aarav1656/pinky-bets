@@ -126,7 +126,7 @@ function ScorePanel({ d }: { d: Extract<NonNullable<Card["descriptor"]>, { kind:
 function PotPanel({ s, yesT, noT, labels }: { s: CardState; yesT: number; noT: number; labels: { yes: string; no: string } }) {
   const hub = useHub();
   const me = hub.publicKey?.toBase58();
-  const pos = usePoll(() => fetchPositions(new PublicKey(s.pubkey)), 15000, [s.pubkey, yesT, noT]);
+  const pos = usePoll(() => fetchPositions(new PublicKey(s.pubkey)), 30000, [s.pubkey, yesT, noT]);
   const lb = useLeaderboard(tg.chatId ?? null);
   const names = useMemo(() => new Map((lb.data ?? []).map((r) => [r.pubkey, r.username ? "@" + r.username : null])), [lb.data]);
   const who = (o: string) => (o === me ? "you" : names.get(o) ?? short(o));
@@ -171,7 +171,7 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
       simulateBuy(hub.client!, hub.publicKey!, new PublicKey(s.marketPk!), side, Math.round(amount * 1e6)).then((m) => { if (!dead) setSimOut({ key: simKey, micro: m }); }).catch(() => { /* the formula quote stays */ });
     }, 450);
     return () => { dead = true; clearTimeout(t); };
-  }, [commit, hub.client, hub.publicKey, hub.balances, s.marketPk, side, amount, simKey, s.view?.price]);
+  }, [commit, hub.client, hub.publicKey, hub.balances, s.marketPk, side, amount, simKey]);
   const q = useMemo(() => {
     if (!est) return null;
     if (!simOut || simOut.key !== simKey || simOut.micro <= 0) return est;

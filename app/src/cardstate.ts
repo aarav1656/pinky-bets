@@ -45,7 +45,7 @@ export function useCardState(pubkey: string): CardState {
     const v2 = await retry(() => reader.fetchBetVault(pk)).catch(() => null);
     if (v2) return { kind: "bet", vault: v2, marketPk: null, market: null };
     throw new Error("no pm-AMM market or bet vault at this address on devnet");
-  }, 8000, [pubkey, hint]);
+  }, 15000, [pubkey, hint]);
   const now = useNow();
   const d = raw.data;
   const view = d?.market ? viewMarket(d.market, now) : null;
