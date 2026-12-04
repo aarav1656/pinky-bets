@@ -214,7 +214,7 @@ small { font-size: var(--t12); color: var(--ink-3); }
 /* the swear button */
 .swear { gap: var(--s3); }
 .pinkies { width: 54px; height: 24px; overflow: visible; }
-.pk { fill: none; stroke: var(--paper); stroke-width: 4.2; stroke-linecap: round; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+.pk { fill: none; stroke: var(--paper); stroke-width: 4.2; stroke-linecap: round; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 .pk-l { transform: translateX(-4px); } .pk-r { transform: translateX(4px); }
 .is-swearing .pk-l { transform: translateX(6px); } .is-swearing .pk-r { transform: translateX(-6px); }
 .is-swearing { animation: shake .62s linear; }
@@ -243,7 +243,7 @@ small { font-size: var(--t12); color: var(--ink-3); }
 @media (min-width: 640px) { .sheet-back { align-items: flex-start; justify-content: flex-end; padding: 64px 16px; } .sheet { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); } }
 .sheet-head { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s4); } .sheet-head h2 { margin: 0; font: 400 var(--t20) var(--f-display); }
 .seg { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); border-radius: 3px; margin-bottom: var(--s4); overflow: hidden; }
-.seg button { cursor: pointer; background: var(--paper); border: 0; padding: 10px; font-weight: 700; display: grid; } .seg button + button { border-left: 2px solid var(--ink); } .seg button.on { background: var(--ink); color: var(--paper); } .seg button.on small { color: #B9B09A; }
+.seg button { cursor: pointer; background: var(--paper); border: 0; padding: 10px; font-weight: 700; display: grid; } .seg button + button { box-shadow: inset 2px 0 0 var(--ink); } .seg button.on { background: var(--ink); color: var(--paper); } .seg button.on small { color: #B9B09A; }
 .walletlist { display: grid; gap: var(--s2); margin-bottom: var(--s4); } .walletbtn img { border-radius: 4px; }
 .sheet-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
 .importrow { display: flex; gap: var(--s2); margin-top: var(--s2); }

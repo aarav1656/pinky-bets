@@ -40,10 +40,10 @@ export function Board() {
   return (
     <div className="board">
       <section className="tabstrip" aria-label="On chain totals">
-        <div><b className="mono">{stats.data ? stats.data.wallets : "–"}</b><span>wallets at the table</span></div>
-        <div><b className="mono">{stats.data ? stats.data.commits : "–"}</b><span>pot stakes</span></div>
-        <div><b className="mono">{stats.data ? stats.data.swaps : "–"}</b><span>live trades</span></div>
-        <div><b className="mono">{stats.data ? money(stats.data.volumeUsdc) : "–"}</b><span>mUSDC through the till</span></div>
+        <div><b className="mono">{stats.data ? stats.data.wallets : "…"}</b><span>wallets at the table</span></div>
+        <div><b className="mono">{stats.data ? stats.data.commits : "…"}</b><span>pot stakes</span></div>
+        <div><b className="mono">{stats.data ? stats.data.swaps : "…"}</b><span>live trades</span></div>
+        <div><b className="mono">{stats.data ? money(stats.data.volumeUsdc) : "…"}</b><span>mUSDC through the till</span></div>
         <Link to="/stats" className="strip-link">Count it yourself</Link>
       </section>
 
