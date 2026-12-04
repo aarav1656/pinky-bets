@@ -2,6 +2,7 @@
 interface TgWebApp {
   initData: string;
   initDataUnsafe: { start_param?: string; chat?: { id: number }; user?: { id: number; username?: string } };
+  isVersionAtLeast?(v: string): boolean;
   ready(): void;
   expand(): void;
   openLink?(url: string): void;
@@ -32,11 +33,10 @@ export const tg = {
   },
   boot() {
     const a = w();
-    if (!a) return;
+    if (!a || !a.initData) return; // a plain browser loads the same script but is not a Mini App
     a.ready();
     a.expand();
-    a.setHeaderColor?.("#E7DDC3");
-    a.setBackgroundColor?.("#E7DDC3");
+    if (a.isVersionAtLeast?.("6.1")) { a.setHeaderColor?.("#1D1B17"); a.setBackgroundColor?.("#E7DDC3"); }
   },
   haptic(kind: "light" | "success" | "error") {
     const h = w()?.HapticFeedback;

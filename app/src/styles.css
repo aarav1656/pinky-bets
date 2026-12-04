@@ -263,3 +263,6 @@ small { font-size: var(--t12); color: var(--ink-3); }
   .dg-side { position: sticky; top: 84px; }
 }
 .dg-side .btn-big { padding: 14px; }
+
+.solhelp { border: 2px dashed var(--warn); border-radius: 3px; padding: var(--s3) var(--s4); margin: var(--s3) 0; background: rgba(143,94,11,.07); }
+.solhelp b { color: var(--warn); font-size: var(--t14); } .solhelp p { margin: var(--s1) 0 0; font-size: var(--t14); color: var(--ink-2); }

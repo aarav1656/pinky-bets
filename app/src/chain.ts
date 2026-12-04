@@ -1,7 +1,7 @@
 import { Connection, PublicKey, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { PmAmmClient, solscanTxUrl, solscanAccountUrl, type MarketAccount, type BetVaultAccount, type BetPositionAccount } from "@pm-amm/sdk";
-import { i80f48ToNumber, priceFromReserves, estimateSwapOutput, phi, capitalPhi, phiInv } from "@pm-amm/sdk/math";
+import { i80f48ToNumber, priceFromReserves, estimateSwapOutput } from "@pm-amm/sdk/math";
 import { cfg, PROGRAM_ID, RPC_FALLBACKS, USDC_MINT } from "./config";
 
 let primary = 0;
@@ -21,7 +21,7 @@ const failoverFetch: typeof fetch = async (input, init) => {
   if (last instanceof Response) return last;
   throw last ?? new Error("no RPC reachable");
 };
-export const connection = new Connection(cfg.rpcUrl, { commitment: "confirmed", fetch: failoverFetch });
+export const connection = new Connection(cfg.rpcUrl, { commitment: "confirmed", fetch: failoverFetch, disableRetryOnRateLimit: true });
 export const reader = PmAmmClient.readOnly(connection, PROGRAM_ID, USDC_MINT);
 export const txUrl = (sig: string) => solscanTxUrl(sig, "devnet");
 export const acctUrl = (a: string) => solscanAccountUrl(a, "devnet");
@@ -70,33 +70,7 @@ export function quoteBuy(v: MarketView, side: "yes" | "no", usdc: number): Quote
   return { tokens, avgPrice: usdc / tokens, impact: priceImpact, priceAfter, minOutMicro: Math.floor(output * 0.99), amountMicro, fee: usdc * 0.02, collect: tokens, profit: tokens - usdc };
 }
 
-/** Bet vault payout model (port of oracle/sim_bet_vault.py with no outside trades). Amounts in mUSDC. */
-export function simBet(yes: number, no: number, lpShare: number) {
-  const T = yes + no;
-  if (T <= 0) return { potIfYes: 0, potIfNo: 0, p: 0.5 };
-  const p = yes / T, lp = T * lpShare, kept = T - lp;
-  let x = 0, y = 0, yesHeld = 0, noHeld = 0;
-  if (lp > 0 && p > 0 && p < 1) {
-    const u = phiInv(p);
-    const cy = u * p + phi(u), cx = cy - u;
-    const L = lp / Math.max(cx, cy);
-    x = cx * L; y = cy * L; yesHeld = lp - x; noHeld = lp - y;
-  }
-  return { potIfYes: kept + yesHeld + x, potIfNo: kept + noHeld + y, p };
-}
-/** What a new stake pays if its side wins, given the tab as it stands. */
-export function betPayout(yesTotal: number, noTotal: number, side: "yes" | "no", stake: number, lpBps: number) {
-  const ny = yesTotal + (side === "yes" ? stake : 0), nn = noTotal + (side === "no" ? stake : 0);
-  const T = ny + nn;
-  const fav = T > 0 ? Math.max(ny, nn) / T : 1;
-  const lp = Math.min(lpBps / 1e4, fav);
-  const s = simBet(ny, nn, lp);
-  const pot = side === "yes" ? s.potIfYes : s.potIfNo;
-  const sideTotal = side === "yes" ? ny : nn;
-  const win = sideTotal > 0 ? (stake / sideTotal) * pot : 0;
-  return { win, profit: win - stake, oddsYes: s.p };
-}
-export { capitalPhi };
+
 
 function tokenAmount(data: Uint8Array | undefined | null): number {
   if (!data || data.length < 72) return 0;

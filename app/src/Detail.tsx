@@ -5,10 +5,12 @@ import { api, sideLabels, sourceLabel, type Card } from "./api";
 import { cfg } from "./config";
 import { useCardState, type CardState } from "./cardstate";
 import { useLeaderboard, useNow, usePoll } from "./hooks";
-import { betPayout, fetchPositions, micro, money, nameOf, pct, quoteBuy, readTokenBals, short, viewMarket, reader, retry } from "./chain";
+import { betPayout } from "./bet";
+import { fetchPositions, micro, money, nameOf, pct, quoteBuy, readTokenBals, short, viewMarket, reader, retry } from "./chain";
 import { Link } from "./router";
 import { tg } from "./tg";
 import { Chip, Empty, PriceLine, Rope, Stamp, Stub, SwearButton, TxLink } from "./ui";
+import { SolHelp } from "./WalletSheet";
 import { useHub } from "./wallet";
 
 const CHIPS = [2, 5, 10, 25];
@@ -164,6 +166,7 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
   const tooSmall = commit ? !(amount >= 1) : !(amount > 0);
   const broke = have < amount;
   const noClient = !hub.client;
+  const noGas = !!hub.balances && hub.balances.sol < 0.004;
   const stakeTotal = vault ? micro(vault.yesTotal) + micro(vault.noTotal) : 0;
 
   const seal = async () => {
@@ -216,11 +219,12 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
         </>}
       </dl>
 
+      <SolHelp />
       {invite && <p className="note note-bad">This pot is invite-only and this wallet is not on the list.</p>}
       {broke && !noClient && <p className="note note-bad">You hold {money(have)} mUSDC. Open the wallet and take 1,000 from the faucet.</p>}
       <SwearButton
         label={(commit ? "Pinky swear " : "Buy ") + side.toUpperCase() + " · " + money(amount || 0) + " mUSDC"}
-        disabled={noClient || tooSmall || broke || invite || (!commit && !q)}
+        disabled={noClient || noGas || tooSmall || broke || invite || (!commit && !q)}
         busy={busy}
         onSwear={seal}
       />

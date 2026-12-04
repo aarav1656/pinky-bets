@@ -18,6 +18,25 @@ export function WalletChip({ onOpen }: { onOpen(): void }) {
   );
 }
 
+/** Shown when a wallet cannot pay fees: mUSDC alone does not move a transaction. */
+export function SolHelp() {
+  const h = useHub();
+  const [copied, setCopied] = useState(false);
+  const pk = h.publicKey?.toBase58();
+  if (!pk || !h.balances || h.balances.sol >= 0.004) return null;
+  return (
+    <div className="solhelp" role="status">
+      <b>This wallet needs a little devnet SOL for network fees.</b>
+      <p>The mUSDC faucet's SOL drip is dry at the moment. Copy your address, request SOL at faucet.solana.com, then refresh.</p>
+      <div className="sheet-actions">
+        <button type="button" className="btn btn-sec" onClick={async () => { try { await navigator.clipboard.writeText(pk); setCopied(true); } catch { /* clipboard blocked */ } }}>{copied ? "Address copied" : "Copy my address"}</button>
+        <a className="btn btn-sec" href="https://faucet.solana.com" target="_blank" rel="noopener">Open faucet.solana.com</a>
+        <button type="button" className="btn btn-ghost" onClick={() => h.refresh()}>Refresh</button>
+      </div>
+    </div>
+  );
+}
+
 export function WalletSheet({ onClose }: { onClose(): void }) {
   const h = useHub();
   const [msg, setMsg] = useState<string | null>(null);
@@ -77,6 +96,7 @@ export function WalletSheet({ onClose }: { onClose(): void }) {
           </dl>
         )}
 
+        <SolHelp />
         {h.error && <p className="note note-bad">{h.error}</p>}
         <div className="sheet-actions">
           <button type="button" className="btn btn-red" onClick={claim} disabled={busy || !pk}>{busy ? "Asking the faucet…" : "Get 1,000 mUSDC"}</button>
