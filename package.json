@@ -12,7 +12,8 @@
     "e2e": "node scripts/e2e.cjs",
     "e2e:flip": "E2E_FLIP=1 node scripts/e2e.cjs",
     "app:dev": "pnpm --dir app dev",
-    "app:build": "pnpm --dir app build"
+    "app:build": "pnpm --dir app build",
+    "test:bot": "node scripts/test-bot.cjs"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.2.2",

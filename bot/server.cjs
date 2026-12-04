@@ -71,27 +71,45 @@ async function score(league, eventId) {
   });
 }
 
+async function computeLeaderboard(chatId) {
+  const settled = store.listCards().filter((c) => c.kind === "bet" && c.status === "resolved" && c.winning_side && (!chatId || String(c.chat_id) === String(chatId)));
+  const wallets = store.listWallets();
+  if (!settled.length || !wallets.length) return [];
+  const client = chain.readClient();
+  const owners = wallets.map((w) => new PublicKey(w.pubkey));
+  const out = new Map();
+  for (const c of settled) {
+    const vpk = new PublicKey(c.pubkey);
+    const vault = await chain.retry("vault", () => client.fetchBetVault(vpk));
+    if (!vault) continue;
+    const pdas = owners.map((o) => client.betPosition(vpk, o)); // one batched getMultipleAccounts per card
+    const positions = await chain.retry("positions", () => client.program.account.betPosition.fetchMultiple(pdas));
+    positions.forEach((pos, i) => {
+      if (!pos) return;
+      const w = wallets[i];
+      const net = cards.betNet(c.winning_side, { yesTotal: vault.yesTotal.toString(), noTotal: vault.noTotal.toString() }, { yesAmount: pos.yesAmount.toString(), noAmount: pos.noAmount.toString() });
+      const cur = out.get(w.tg_id) || { tgId: w.tg_id, username: w.username, pubkey: w.pubkey, netUsdc: 0 };
+      cur.netUsdc = Math.round((cur.netUsdc + net) * 100) / 100;
+      out.set(w.tg_id, cur);
+    });
+  }
+  return [...out.values()].sort((a, b) => b.netUsdc - a.netUsdc);
+}
+
+const lbRuns = new Map();
+/** Fresh within 2 minutes; otherwise recompute, waiting up to 45 s and falling back to the last good answer. */
 async function leaderboard(chatId) {
-  return cached("lb:" + (chatId || "*"), 120000, async () => {
-    const settled = store.listCards().filter((c) => c.kind === "bet" && c.status === "resolved" && c.winning_side && (!chatId || String(c.chat_id) === String(chatId)));
-    const wallets = store.listWallets();
-    if (!settled.length || !wallets.length) return [];
-    const client = chain.readClient();
-    const out = new Map();
-    for (const c of settled) {
-      const vault = await chain.retry("vault", () => client.fetchBetVault(new PublicKey(c.pubkey)));
-      for (const w of wallets) {
-        let pos = null;
-        try { pos = await chain.retry("pos", () => client.fetchBetPosition(new PublicKey(c.pubkey), new PublicKey(w.pubkey))); } catch { pos = null; }
-        if (!pos) continue;
-        const net = cards.betNet(c.winning_side, { yesTotal: vault.yesTotal.toString(), noTotal: vault.noTotal.toString() }, { yesAmount: pos.yesAmount.toString(), noAmount: pos.noAmount.toString() });
-        const cur = out.get(w.tg_id) || { tgId: w.tg_id, username: w.username, pubkey: w.pubkey, netUsdc: 0 };
-        cur.netUsdc = Math.round((cur.netUsdc + net) * 100) / 100;
-        out.set(w.tg_id, cur);
-      }
-    }
-    return [...out.values()].sort((a, b) => b.netUsdc - a.netUsdc);
-  });
+  const key = "lb:" + (chatId || "*"), hit = cache.get(key);
+  if (hit && Date.now() - hit.at < 120000) return hit.v;
+  if (!lbRuns.has(key)) {
+    lbRuns.set(key, computeLeaderboard(chatId).then((v) => { cache.set(key, { at: Date.now(), v }); return v; }).finally(() => lbRuns.delete(key)));
+    lbRuns.get(key).catch((e) => console.error("[leaderboard]", e.message));
+  }
+  const run = lbRuns.get(key);
+  const done = await Promise.race([run.then((v) => ({ v }), () => ({ failed: true })), new Promise((r) => setTimeout(() => r({ late: true }), 45000))]);
+  if (done.v) return done.v;
+  if (hit) return hit.v;
+  throw new Http(503, "leaderboard is computing from chain, retry shortly");
 }
 
 function serveStatic(req, res, pathname) {
@@ -156,7 +174,7 @@ function createServer(opts = {}) {
   });
 }
 
-module.exports = { createServer, config, leaderboard };
+module.exports = { createServer, config, leaderboard, score };
 
 if (require.main === module) {
   createServer({ botToken: process.env.BOT_TOKEN }).then((s) => console.log("pinky server on :" + s.address().port)).catch((e) => { console.error(e.message); process.exit(1); });
