@@ -22,15 +22,17 @@ export function WalletChip({ onOpen }: { onOpen(): void }) {
 export function SolHelp() {
   const h = useHub();
   const [copied, setCopied] = useState(false);
+  const [gasMsg, setGasMsg] = useState<string | null>(null);
   const pk = h.publicKey?.toBase58();
   if (!pk || !h.balances || h.balances.sol >= 0.004) return null;
   return (
     <div className="solhelp" role="status">
       <b>This wallet needs a little devnet SOL for network fees.</b>
       <p>Tap Get gas and Pinky sends a few thousandths of a devnet SOL, enough for your first trades.</p>
+      {gasMsg && <p className="note note-bad" role="status">{gasMsg}. Send a few thousandths of devnet SOL to your address, then Refresh.</p>}
       <div className="sheet-actions">
         <button type="button" className="btn btn-sec" onClick={async () => { try { await navigator.clipboard.writeText(pk); setCopied(true); } catch { /* clipboard blocked */ } }}>{copied ? "Address copied" : "Copy my address"}</button>
-        <button type="button" className="btn btn-sec" onClick={async () => { if (h.publicKey) await askGas(h.publicKey); await h.refresh(); }}>Get gas</button>
+        <button type="button" className="btn btn-sec" onClick={async () => { if (h.publicKey) setGasMsg(await askGas(h.publicKey)); await h.refresh(); }}>Get gas</button>
         <button type="button" className="btn btn-ghost" onClick={() => h.refresh()}>Refresh</button>
       </div>
     </div>
