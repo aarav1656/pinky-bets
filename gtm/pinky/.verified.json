@@ -1,0 +1,186 @@
+{
+ "19955b65a943ae54": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://x.com/harkl_/status/2128921477970010601",
+  "file": "DEMAND.md",
+  "line": 6,
+  "at": "2026-12-04"
+ },
+ "84326b2d6dd2dc02": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://x.com/ClemensCrypto/status/2128935088218153326",
+  "file": "DEMAND.md",
+  "line": 13,
+  "at": "2026-12-04"
+ },
+ "9ecb6f9c3f975886": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://x.com/dotkrueger/status/2115700499651432894",
+  "file": "DEMAND.md",
+  "line": 20,
+  "at": "2026-12-04"
+ },
+ "977dc7487e06b2f0": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://www.reddit.com/r/betatests/comments/1wcawnk/would_you_use_this_to_settle_the_ridiculous_bets/",
+  "file": "DEMAND.md",
+  "line": 27,
+  "at": "2026-12-04"
+ },
+ "4b0a5769cf271032": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://www.reddit.com/r/alphaandbetausers/comments/1qkt02w/i_built_a_tiny_friend_prediction_tool_why_will/",
+  "file": "DEMAND.md",
+  "line": 34,
+  "at": "2026-12-04"
+ },
+ "266c3731658ca8c3": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://krowdcall.com/blog/fun-bets-with-friends",
+  "file": "DEMAND.md",
+  "line": 20,
+  "at": "2026-12-04"
+ },
+ "e3031684ed5290f4": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://getlckd.com/play/guides/how-to-bet-a-friend-on-a-video-game",
+  "file": "DEMAND.md",
+  "line": 27,
+  "at": "2026-12-04"
+ },
+ "4c60cda1fec7cb62": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://www.okehbet.com/blog/bets-to-make-with-friends",
+  "file": "DEMAND.md",
+  "line": 34,
+  "at": "2026-12-04"
+ },
+ "e2d4dddca6a09ed7": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://beincrypto.com/calacanis-bitcoin-bet-all-time-high/",
+  "file": "DEMAND.md",
+  "line": 69,
+  "at": "2026-12-04"
+ },
+ "e4ab8b40fbf9c40a": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://arxiv.org/html/2607.17428",
+  "file": "DEMAND.md",
+  "line": 76,
+  "at": "2026-12-04"
+ },
+ "46609cde4dd31cc8": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://github.com/sparkfun-labs/pm-amm/blob/main/doc/bet-vault-v2.md",
+  "file": "EDGE.md",
+  "line": 8,
+  "at": "2026-12-04"
+ },
+ "73232be76be02cdd": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://registry.npmjs.org/@pm-amm/sdk",
+  "file": "EDGE.md",
+  "line": 15,
+  "at": "2026-12-04"
+ },
+ "666793547fa18ee9": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://arxiv.org/html/2607.17428",
+  "file": "EDGE.md",
+  "line": 22,
+  "at": "2026-12-04"
+ },
+ "d86a7b689506c1ef": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://www.paradigm.xyz/writing/pm-amm",
+  "file": "EDGE.md",
+  "line": 29,
+  "at": "2026-12-04"
+ },
+ "0292ddc0b707bce8": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://docs.pyth.network/price-feeds/core/how-pyth-works/hermes",
+  "file": "EDGE.md",
+  "line": 36,
+  "at": "2026-12-04"
+ },
+ "63d49335ebfe6955": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://core.telegram.org/bots/webapps",
+  "file": "EDGE.md",
+  "line": 43,
+  "at": "2026-12-04"
+ },
+ "c46f636b5f48493b": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://registry.npmjs.org/@anchor-lang/core",
+  "file": "EDGE.md",
+  "line": 50,
+  "at": "2026-12-04"
+ },
+ "6aa8617cafc3f032": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://registry.npmjs.org/@solana/web3.js",
+  "file": "EDGE.md",
+  "line": 57,
+  "at": "2026-12-04"
+ },
+ "5cd765df008ccfaa": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://core.telegram.org/bots/api-changelog",
+  "file": "EDGE.md",
+  "line": 64,
+  "at": "2026-12-04"
+ },
+ "6a58caf322d6eadd": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://t.me/sparkdotfun",
+  "file": "USERS.md",
+  "line": 17,
+  "at": "2026-12-04"
+ },
+ "feb99cbaef7fbe8d": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://t.me/solanadevs",
+  "file": "USERS.md",
+  "line": 22,
+  "at": "2026-12-04"
+ },
+ "8720966dcb34bb40": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://t.me/solanaindia",
+  "file": "USERS.md",
+  "line": 27,
+  "at": "2026-12-04"
+ },
+ "25fc107a9178a5b6": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://t.me/superteamIN",
+  "file": "USERS.md",
+  "line": 32,
+  "at": "2026-12-04"
+ }
+}
