@@ -200,9 +200,10 @@ async function sweepSol(w, keeper) {
   check("on-chain winning side equals the resolver's side", (res.side === "yes" ? 1 : 2) === Number(v2.winningSide), "winningSide " + v2.winningSide + " vs resolver " + res.side);
   if (!FLIP) { // the app's /proof page reads this: a settled bet with the source fields that decided it
     const store = require("../lib/store.cjs");
-    store.upsertCard({ pubkey: created.betVaultPda, kind: "bet", market: launched.marketPda, name: "Chiefs beat Rams (e2e)", descriptor: DESCRIPTOR, endTs: marketEnd, commitEndTs: commitEnd, status: "resolved", createTx: created.signature });
+    const stored = { ...DESCRIPTOR, pickName: kc_.name || "Kansas City Chiefs", sport: "NFL" };
+    store.upsertCard({ pubkey: created.betVaultPda, kind: "bet", market: launched.marketPda, name: "Chiefs beat Rams (e2e)", descriptor: stored, endTs: marketEnd, commitEndTs: commitEnd, status: "resolved", createTx: created.signature });
     store.setCard(created.betVaultPda, { market: launched.marketPda, status: "resolved", winning_side: res.side });
-    store.saveResolution({ pubkey: created.betVaultPda, descriptor: DESCRIPTOR, side: res.side, proof: res.proof, txs: { resolve: resolveSig, settle: settleSig } });
+    store.saveResolution({ pubkey: created.betVaultPda, descriptor: stored, side: res.side, proof: res.proof, txs: { resolve: resolveSig, settle: settleSig } });
     log("resolution stored: /proof/" + created.betVaultPda);
   }
 
