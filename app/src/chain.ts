@@ -27,6 +27,18 @@ export const reader = PmAmmClient.readOnly(connection, PROGRAM_ID, USDC_MINT);
 export const txUrl = (sig: string) => solscanTxUrl(sig, "devnet");
 export const acctUrl = (a: string) => solscanAccountUrl(a, "devnet");
 
+/** Confirm by polling getSignatureStatuses: no websocket, which the public devnet RPC refuses under load. */
+export async function confirmByPolling(signature: string, timeoutMs = 60_000): Promise<void> {
+  const t0 = Date.now();
+  for (;;) {
+    const st = (await retry(() => connection.getSignatureStatuses([signature], { searchTransactionHistory: true }))).value[0];
+    if (st?.err) throw new Error("Transaction failed: " + JSON.stringify(st.err));
+    if (st && (st.confirmationStatus === "confirmed" || st.confirmationStatus === "finalized")) return;
+    if (Date.now() - t0 > timeoutMs) throw new Error("Transaction " + signature + " was not confirmed within " + Math.round(timeoutMs / 1000) + " s");
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** The public devnet RPC rate-limits: back off on transient failures. */
 export async function retry<T>(fn: () => Promise<T>, tries = 5): Promise<T> {

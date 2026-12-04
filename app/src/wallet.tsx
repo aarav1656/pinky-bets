@@ -6,7 +6,25 @@ import { WalletProvider, useWallet } from "@solana/wallet-adapter-react";
 import type { Wallet } from "@solana/wallet-adapter-react";
 import bs58 from "bs58";
 import { cfg, PROGRAM_ID, USDC_MINT } from "./config";
-import { connection, readBalances, retry } from "./chain";
+import { connection, readBalances, retry, confirmByPolling } from "./chain";
+
+/** AnchorProvider that confirms by polling instead of a websocket subscription. */
+class PollingProvider extends AnchorProvider {
+  async sendAndConfirm(tx: Transaction | VersionedTransaction, signers?: Keypair[], opts?: ConstructorParameters<typeof AnchorProvider>[2]): Promise<string> {
+    const o = opts ?? this.opts;
+    if (tx instanceof VersionedTransaction) {
+      if (signers) tx.sign(signers);
+    } else {
+      tx.feePayer = tx.feePayer ?? this.wallet.publicKey;
+      if (!tx.recentBlockhash || tx.recentBlockhash === "11111111111111111111111111111111") tx.recentBlockhash = (await this.connection.getLatestBlockhash(o.preflightCommitment)).blockhash;
+      if (signers) for (const s of signers) tx.partialSign(s);
+    }
+    const signed = await this.wallet.signTransaction(tx);
+    const sig = await this.connection.sendRawTransaction(signed.serialize(), o);
+    await confirmByPolling(sig);
+    return sig;
+  }
+}
 import { tg } from "./tg";
 import { api } from "./api";
 
@@ -68,7 +86,7 @@ async function faucetCall(owner: PublicKey): Promise<FundOutcome> {
       const wait = Number(res.headers.get("Retry-After")) || 0;
       return { ok: false, reason: (body.error as string) || "faucet " + res.status + (wait ? ", try again in " + Math.ceil(wait / 60) + " min" : "") };
     }
-    if (body.signature) await retry(() => connection.confirmTransaction(body.signature, "confirmed"));
+    if (body.signature) await confirmByPolling(body.signature);
     return { ok: true };
   } catch (e) {
     return { ok: false, reason: "faucet unreachable (" + ((e as Error)?.message ?? e) + ")" };
@@ -128,10 +146,10 @@ function Inner({ children }: { children: ReactNode }) {
   const publicKey = useMemo(() => (mode === "burner" ? burnerPk : adapterPk ?? null), [mode, burnerPk, adapterPk]);
 
   const client = useMemo(() => {
-    if (mode === "burner" && kp) return PmAmmClient.fromProvider(new AnchorProvider(connection, signerFor(kp), { commitment: "confirmed" }), PROGRAM_ID, USDC_MINT);
+    if (mode === "burner" && kp) return PmAmmClient.fromProvider(new PollingProvider(connection, signerFor(kp), { commitment: "confirmed" }), PROGRAM_ID, USDC_MINT);
     if (mode === "adapter" && w.publicKey && w.signTransaction && w.signAllTransactions) {
       const wallet = { publicKey: w.publicKey, signTransaction: w.signTransaction, signAllTransactions: w.signAllTransactions };
-      return PmAmmClient.fromProvider(new AnchorProvider(connection, wallet as never, { commitment: "confirmed" }), PROGRAM_ID, USDC_MINT);
+      return PmAmmClient.fromProvider(new PollingProvider(connection, wallet as never, { commitment: "confirmed" }), PROGRAM_ID, USDC_MINT);
     }
     return null;
   }, [mode, kp, w.publicKey, w.signTransaction, w.signAllTransactions]);
