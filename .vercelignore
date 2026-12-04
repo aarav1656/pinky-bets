@@ -1,0 +1,13 @@
+.keys
+.env*
+.progress
+data/*.sqlite*
+data/stats-cache.json
+node_modules
+app/node_modules
+app/dist
+test
+app/test
+gtm
+scripts
+bot

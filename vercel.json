@@ -1,0 +1,25 @@
+{
+  "installCommand": "pnpm install --frozen-lockfile && pnpm --dir app install --frozen-lockfile",
+  "buildCommand": "pnpm --dir app build",
+  "outputDirectory": "app/dist",
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 30,
+      "includeFiles": "{data/public-snapshot.json,lib/sources.cjs}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/m/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/proof/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/stats",
+      "destination": "/index.html"
+    }
+  ]
+}

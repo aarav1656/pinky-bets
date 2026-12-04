@@ -4,5 +4,8 @@ node_modules
 .keys/
 .progress/
 data/*.sqlite*
+data/*.json
+!data/public-snapshot.json
+.vercel
 app/dist
 *.log

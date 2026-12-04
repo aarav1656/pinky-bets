@@ -1,0 +1,441 @@
+{
+ "cards": [
+  {
+   "pubkey": "4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL",
+   "kind": "house",
+   "market": "4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL",
+   "name": "Arsenal beat Spurs Dec 6 (90 min)",
+   "descriptor": {
+    "kind": "sports",
+    "league": "epl",
+    "eventId": "401879209",
+    "pickTeamId": "359",
+    "pickName": "Arsenal",
+    "sport": "EPL"
+   },
+   "endTs": 1796581200,
+   "commitEndTs": null,
+   "status": "open",
+   "winningSide": null,
+   "chatId": null,
+   "messageId": null,
+   "creatorTg": null,
+   "createTx": "2i5zXB8MKcuuenUE2fcMkHGeiJ3DERju9FZjnRdPXxEEpUkMgQXEBvW64R6CP5Esnugib6jcMCuxUifmgCnYZjX1",
+   "createdAt": 1796421615,
+   "sourceLabel": "ESPN"
+  },
+  {
+   "pubkey": "34bDvXTVGj2dunkfxWEHBSPRkZ4vLUnZRiKyxkRZ7Lhm",
+   "kind": "house",
+   "market": "34bDvXTVGj2dunkfxWEHBSPRkZ4vLUnZRiKyxkRZ7Lhm",
+   "name": "Lions beat Falcons Dec 6",
+   "descriptor": {
+    "kind": "sports",
+    "league": "nfl",
+    "eventId": "401873098",
+    "pickTeamId": "8",
+    "pickName": "Detroit Lions",
+    "sport": "NFL"
+   },
+   "endTs": 1796589900,
+   "commitEndTs": null,
+   "status": "open",
+   "winningSide": null,
+   "chatId": null,
+   "messageId": null,
+   "creatorTg": null,
+   "createTx": "BuE1PAsvaPPvYpkJkEhdB6sAUQUYhZ1CCdnH1x12WHGD9RuSFLG3ThHaejyCRMoUGPskSqsbBcGxvZWQencwjWJ",
+   "createdAt": 1796421618,
+   "sourceLabel": "ESPN"
+  },
+  {
+   "pubkey": "Hf6VJemdRP2M53JMgzauLgtUQJVGgbaDTvcvjazaAkde",
+   "kind": "house",
+   "market": "Hf6VJemdRP2M53JMgzauLgtUQJVGgbaDTvcvjazaAkde",
+   "name": "SOL above $60 at Mon Dec 7 20:00 UTC",
+   "descriptor": {
+    "kind": "oracle",
+    "strike": 60,
+    "dir": "above",
+    "endTs": 1796673600
+   },
+   "endTs": 1796673600,
+   "commitEndTs": null,
+   "status": "open",
+   "winningSide": null,
+   "chatId": null,
+   "messageId": null,
+   "creatorTg": null,
+   "createTx": "4QqTQrPgnY7fizUZnQBiY1cTc7qXzyVNJzVKk8ihFeJewYyGK58Lij49C7XuiUJznkoxxZUGekHkMFxQCxFr1uoy",
+   "createdAt": 1796421627,
+   "sourceLabel": "Pyth + Coinbase"
+  },
+  {
+   "pubkey": "3f2smHNFzu3DRFfSKStuSoayx8LqqdgSqsfq9vNrn1wL",
+   "kind": "house",
+   "market": "3f2smHNFzu3DRFfSKStuSoayx8LqqdgSqsfq9vNrn1wL",
+   "name": "Seahawks beat Cowboys Dec 7",
+   "descriptor": {
+    "kind": "sports",
+    "league": "nfl",
+    "eventId": "401873108",
+    "pickTeamId": "26",
+    "pickName": "Seattle Seahawks",
+    "sport": "NFL"
+   },
+   "endTs": 1796702400,
+   "commitEndTs": null,
+   "status": "open",
+   "winningSide": null,
+   "chatId": null,
+   "messageId": null,
+   "creatorTg": null,
+   "createTx": "4apBcnWL16B4BNpba6cTU6M4An7NSGcbGfXB8LtTE447HJdJnytuqZws9WNdPiWoj7tPrCckJzAJ5vnce26vqiD",
+   "createdAt": 1796421623,
+   "sourceLabel": "ESPN"
+  }
+ ],
+ "resolutions": {},
+ "samples": {
+  "4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL": [
+   {
+    "ts": 1796421837,
+    "price": 0.48919244816787005
+   },
+   {
+    "ts": 1796421925,
+    "price": 0.4891894637104657
+   },
+   {
+    "ts": 1796421985,
+    "price": 0.4891874274350049
+   },
+   {
+    "ts": 1796422045,
+    "price": 0.4891853900084498
+   },
+   {
+    "ts": 1796422105,
+    "price": 0.4891833514297148
+   },
+   {
+    "ts": 1796422165,
+    "price": 0.48918131169771417
+   },
+   {
+    "ts": 1796422225,
+    "price": 0.48917927081135965
+   },
+   {
+    "ts": 1796422285,
+    "price": 0.4891772287695625
+   },
+   {
+    "ts": 1796422346,
+    "price": 0.489175151508122
+   },
+   {
+    "ts": 1796422406,
+    "price": 0.48917310713286233
+   },
+   {
+    "ts": 1796422466,
+    "price": 0.48917106159886586
+   },
+   {
+    "ts": 1796422526,
+    "price": 0.4891690149050368
+   },
+   {
+    "ts": 1796422586,
+    "price": 0.48916696705027857
+   },
+   {
+    "ts": 1796422646,
+    "price": 0.4891649180334934
+   },
+   {
+    "ts": 1796422706,
+    "price": 0.48916286785358254
+   },
+   {
+    "ts": 1796422766,
+    "price": 0.48916081650944443
+   },
+   {
+    "ts": 1796422826,
+    "price": 0.48915876399997693
+   },
+   {
+    "ts": 1796422886,
+    "price": 0.48915671032407626
+   },
+   {
+    "ts": 1796422946,
+    "price": 0.48915465548063713
+   }
+  ],
+  "34bDvXTVGj2dunkfxWEHBSPRkZ4vLUnZRiKyxkRZ7Lhm": [
+   {
+    "ts": 1796421837,
+    "price": 0.7500460709945254
+   },
+   {
+    "ts": 1796421925,
+    "price": 0.7501022111331428
+   },
+   {
+    "ts": 1796421985,
+    "price": 0.7501405099597476
+   },
+   {
+    "ts": 1796422045,
+    "price": 0.7501788262008798
+   },
+   {
+    "ts": 1796422105,
+    "price": 0.750217159869571
+   },
+   {
+    "ts": 1796422165,
+    "price": 0.7502555109788671
+   },
+   {
+    "ts": 1796422225,
+    "price": 0.7502938795418265
+   },
+   {
+    "ts": 1796422285,
+    "price": 0.7503322655715216
+   },
+   {
+    "ts": 1796422346,
+    "price": 0.7503713092876976
+   },
+   {
+    "ts": 1796422406,
+    "price": 0.7504097305817946
+   },
+   {
+    "ts": 1796422466,
+    "price": 0.7504481693821434
+   },
+   {
+    "ts": 1796422526,
+    "price": 0.7504866257018713
+   },
+   {
+    "ts": 1796422586,
+    "price": 0.7505250995541177
+   },
+   {
+    "ts": 1796422646,
+    "price": 0.7505635909520368
+   },
+   {
+    "ts": 1796422706,
+    "price": 0.7506020999087957
+   },
+   {
+    "ts": 1796422766,
+    "price": 0.7506406264375752
+   },
+   {
+    "ts": 1796422826,
+    "price": 0.7506791705515701
+   },
+   {
+    "ts": 1796422886,
+    "price": 0.7507177322639883
+   },
+   {
+    "ts": 1796422946,
+    "price": 0.7507563115880518
+   }
+  ],
+  "Hf6VJemdRP2M53JMgzauLgtUQJVGgbaDTvcvjazaAkde": [
+   {
+    "ts": 1796421837,
+    "price": 0.5575238090046539
+   },
+   {
+    "ts": 1796421925,
+    "price": 0.5575337949085675
+   },
+   {
+    "ts": 1796421985,
+    "price": 0.5575406064618413
+   },
+   {
+    "ts": 1796422045,
+    "price": 0.5575474204349514
+   },
+   {
+    "ts": 1796422105,
+    "price": 0.5575542368293306
+   },
+   {
+    "ts": 1796422165,
+    "price": 0.5575610556464132
+   },
+   {
+    "ts": 1796422225,
+    "price": 0.5575678768876342
+   },
+   {
+    "ts": 1796422285,
+    "price": 0.5575747005544307
+   },
+   {
+    "ts": 1796422346,
+    "price": 0.5575816404370413
+   },
+   {
+    "ts": 1796422406,
+    "price": 0.5575884689997895
+   },
+   {
+    "ts": 1796422466,
+    "price": 0.5575952999924549
+   },
+   {
+    "ts": 1796422526,
+    "price": 0.5576021334164779
+   },
+   {
+    "ts": 1796422586,
+    "price": 0.5576089692733014
+   },
+   {
+    "ts": 1796422646,
+    "price": 0.5576158075643696
+   },
+   {
+    "ts": 1796422706,
+    "price": 0.5576226482911272
+   },
+   {
+    "ts": 1796422766,
+    "price": 0.5576294914550203
+   },
+   {
+    "ts": 1796422826,
+    "price": 0.5576363370574969
+   },
+   {
+    "ts": 1796422886,
+    "price": 0.5576431851000052
+   },
+   {
+    "ts": 1796422946,
+    "price": 0.5576500355839951
+   }
+  ],
+  "3f2smHNFzu3DRFfSKStuSoayx8LqqdgSqsfq9vNrn1wL": [
+   {
+    "ts": 1796421837,
+    "price": 0.7165739172070984
+   },
+   {
+    "ts": 1796421925,
+    "price": 0.7166043349278506
+   },
+   {
+    "ts": 1796421985,
+    "price": 0.7166250815940407
+   },
+   {
+    "ts": 1796422045,
+    "price": 0.7166458341914199
+   },
+   {
+    "ts": 1796422105,
+    "price": 0.7166665927227973
+   },
+   {
+    "ts": 1796422165,
+    "price": 0.7166873571909849
+   },
+   {
+    "ts": 1796422225,
+    "price": 0.7167081275987954
+   },
+   {
+    "ts": 1796422285,
+    "price": 0.7167289039490443
+   },
+   {
+    "ts": 1796422346,
+    "price": 0.7167500326665258
+   },
+   {
+    "ts": 1796422406,
+    "price": 0.7167708210092623
+   },
+   {
+    "ts": 1796422466,
+    "price": 0.7167916153029406
+   },
+   {
+    "ts": 1796422526,
+    "price": 0.716812415550383
+   },
+   {
+    "ts": 1796422586,
+    "price": 0.716833221754414
+   },
+   {
+    "ts": 1796422646,
+    "price": 0.7168540339178601
+   },
+   {
+    "ts": 1796422706,
+    "price": 0.7168748520435493
+   },
+   {
+    "ts": 1796422766,
+    "price": 0.7168956761343117
+   },
+   {
+    "ts": 1796422826,
+    "price": 0.716916506192979
+   },
+   {
+    "ts": 1796422886,
+    "price": 0.7169373422223853
+   },
+   {
+    "ts": 1796422946,
+    "price": 0.7169581842253658
+   }
+  ]
+ },
+ "stats": {
+  "wallets": 0,
+  "commits": 0,
+  "swaps": 0,
+  "volumeUsdc": 0,
+  "feesUsdc": 0,
+  "teamWallets": [
+   "H3J6ayFKuxTvnDkAy3LUxuL9sngBYK5AxYozC8jsnFr9",
+   "62ZkG8uGm7B9JSfKPNcLxc15XbnkwkA1RDx64FJotycx",
+   "3u4QART5NUUYqXitpbATQ6rEpottrP4G5iahoPXiCRiR",
+   "4T7kdTeKmXi3nTormaEXb32joCJUsVw83c6ykBFs9nuh",
+   "H8PJAixtP1gf1o4KcQb2LJSwnNGdTVxAiZQL2jmio4Uv"
+  ],
+  "computedFromChainAt": "2026-12-04T22:22:40.867Z",
+  "slot": 529532315,
+  "accounts": 4,
+  "transactions": 5,
+  "teamActionsExcluded": 5
+ },
+ "config": {
+  "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+  "usdcMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
+  "rpcUrl": "https://api.devnet.solana.com",
+  "faucetUrl": "https://pm-amm-devnet.vercel.app/api/faucet",
+  "cluster": "devnet",
+  "keeper": "H3J6ayFKuxTvnDkAy3LUxuL9sngBYK5AxYozC8jsnFr9"
+ },
+ "exportedAt": "2026-12-04T22:22:40.868Z"
+}
