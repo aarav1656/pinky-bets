@@ -142,6 +142,11 @@ async function api(req, res, url, opts) {
     const card = store.getCard(pk), rs = store.getResolution(pk);
     if (!card || !rs) throw new Http(404, "no resolution for " + pk);
     r = { card: cards.toApiCard(card), descriptor: rs.descriptor, side: rs.side, proof: rs.proof, txs: rs.txs, resolvedAt: rs.resolvedAt };
+  } else if (m === "POST" && p === "/api/sponsor") {
+    let body;
+    try { body = JSON.parse(await readBody(req)); } catch (e) { if (e instanceof Http) throw e; throw new Http(400, "body is not JSON"); }
+    const sp = require("../lib/sponsor.cjs");
+    try { r = await sp.sponsor((body || {}).pubkey); } catch (e) { if (e instanceof sp.SponsorError) throw new Http(e.status, e.message); throw e; }
   } else if (m === "GET" && p === "/api/stats") {
     try { r = await require("../scripts/stats.cjs").computeStats(); } catch (e) { throw new Http(503, "stats unavailable: " + e.message); }
   } else if (m === "POST" && p === "/api/link") {

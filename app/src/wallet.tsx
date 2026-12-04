@@ -46,7 +46,21 @@ function signerFor(kp: Keypair) {
   };
 }
 
+/** Asks the Pinky server for a one-time gas drip when the wallet cannot pay fees (the mUSDC faucet's SOL drip can run dry). */
+export async function askGas(owner: PublicKey) {
+  try {
+    await fetch(cfg.apiBase + "/api/sponsor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pubkey: owner.toBase58() }) });
+    await new Promise((r) => setTimeout(r, 1500));
+  } catch { /* server unreachable: the wallet sheet explains how to add SOL */ }
+}
+
 export async function callFaucet(owner: PublicKey): Promise<FundOutcome> {
+  const out = await faucetCall(owner);
+  await askGas(owner);
+  return out;
+}
+
+async function faucetCall(owner: PublicKey): Promise<FundOutcome> {
   try {
     const res = await fetch(cfg.faucetUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: owner.toBase58(), role: "player" }) });
     const body = await res.json().catch(() => ({}));

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useHub } from "./wallet";
+import { useHub, askGas } from "./wallet";
 import { money, short, acctUrl } from "./chain";
 import { tg } from "./tg";
 import { Chip } from "./ui";
@@ -27,10 +27,10 @@ export function SolHelp() {
   return (
     <div className="solhelp" role="status">
       <b>This wallet needs a little devnet SOL for network fees.</b>
-      <p>The mUSDC faucet's SOL drip is dry at the moment. Copy your address, request SOL at faucet.solana.com, then refresh.</p>
+      <p>Tap Get gas and Pinky sends a few thousandths of a devnet SOL, enough for your first trades.</p>
       <div className="sheet-actions">
         <button type="button" className="btn btn-sec" onClick={async () => { try { await navigator.clipboard.writeText(pk); setCopied(true); } catch { /* clipboard blocked */ } }}>{copied ? "Address copied" : "Copy my address"}</button>
-        <a className="btn btn-sec" href="https://faucet.solana.com" target="_blank" rel="noopener">Open faucet.solana.com</a>
+        <button type="button" className="btn btn-sec" onClick={async () => { if (h.publicKey) await askGas(h.publicKey); await h.refresh(); }}>Get gas</button>
         <button type="button" className="btn btn-ghost" onClick={() => h.refresh()}>Refresh</button>
       </div>
     </div>
