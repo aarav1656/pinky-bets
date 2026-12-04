@@ -33,8 +33,8 @@ function parts(secs: number) {
 }
 const two = (n: number) => String(n).padStart(2, "0");
 
-/** The countdown as an object: a ticket stub with split-flap tiles. */
-export function Stub({ to, now, label, doneLabel = "Time" }: { to: number; now: number; label: string; doneLabel?: string }) {
+/** The countdown as an object: a ticket with split-flap tiles. */
+export function Countdown({ to, now, label, doneLabel = "Time" }: { to: number; now: number; label: string; doneLabel?: string }) {
   const left = to - now;
   const pt = parts(left);
   const cells: [string, string][] = pt.d > 0 ? [[String(pt.d), "d"], [two(pt.h), "h"], [two(pt.m), "m"]] : [[two(pt.h), "h"], [two(pt.m), "m"], [two(pt.s), "s"]];

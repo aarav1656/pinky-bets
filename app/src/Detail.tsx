@@ -9,7 +9,7 @@ import { betPayout } from "./bet";
 import { fetchPositions, micro, money, nameOf, pct, quoteBuy, readTokenBals, short, viewMarket, reader, retry } from "./chain";
 import { Link } from "./router";
 import { tg } from "./tg";
-import { Chip, Empty, PriceLine, Rope, Stamp, Stub, SwearButton, TxLink } from "./ui";
+import { Chip, Empty, PriceLine, Rope, Stamp, Countdown, SwearButton, TxLink } from "./ui";
 import { SolHelp } from "./WalletSheet";
 import { useHub } from "./wallet";
 
@@ -66,7 +66,7 @@ function Slip({ s, now }: { s: CardState; now: number }) {
           <Rope p={price} yes={kind === "bet" && phase === "commit" ? labels.yes + " · " + money(yesT) : labels.yes} no={kind === "bet" && phase === "commit" ? labels.no + " · " + money(noT) : labels.no} />
           {s.winning && <div className="verdict"><Stamp tone="good" tilt={-5}>{s.winning.toUpperCase()} took it</Stamp></div>}
           <div className="slip-foot">
-            {phase === "resolved" || phase === "void" || phase === "refund" ? null : <Stub to={stubAt} now={now} label={stubLabel} doneLabel={phase === "waiting" ? "Launching" : "Called"} />}
+            {phase === "resolved" || phase === "void" || phase === "refund" ? null : <Countdown to={stubAt} now={now} label={stubLabel} doneLabel={phase === "waiting" ? "Launching" : "Called"} />}
             <div className="slip-meta">
               {phase !== "commit" && view && !view.resolved && <div><small>pool price now</small><b className="mono big">{pct(view.price)}</b></div>}
               {kind === "bet" && vault && <div><small>pot</small><b className="mono big">{money(yesT + noT)}</b></div>}

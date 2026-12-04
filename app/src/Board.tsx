@@ -5,7 +5,7 @@ import { Link } from "./router";
 import { tg } from "./tg";
 import { useCards, useLeaderboard, useMarketAccounts, useNow, useStats, useVaultAccounts } from "./hooks";
 import { micro, money, pct, short, viewMarket } from "./chain";
-import { Chip, Clock, Empty, Rope, Stamp, Stub } from "./ui";
+import { Chip, Clock, Empty, Rope, Stamp, Countdown } from "./ui";
 import { useHub } from "./wallet";
 
 const verb = (c: Card) => (c.descriptor.kind === "sports" ? "the final whistle" : c.descriptor.kind === "oracle" ? "the price check" : c.descriptor.kind === "hackathon" ? "the count" : "the referee's call");
@@ -65,7 +65,7 @@ export function Board() {
                 <h3 className="slip-title"><Link to={"/m/" + featured.pubkey}>{featured.name}</Link></h3>
                 <Rope p={priceOf(featured) ?? 0.5} yes={sideLabels(featured.descriptor).yes} no={sideLabels(featured.descriptor).no} />
                 <div className="slip-foot">
-                  <Stub to={featured.endTs} now={now} label={"until " + verb(featured)} doneLabel="Called" />
+                  <Countdown to={featured.endTs} now={now} label={"until " + verb(featured)} doneLabel="Called" />
                   <Link to={"/m/" + featured.pubkey} className="btn btn-red btn-big">Pull a side</Link>
                 </div>
               </div>
