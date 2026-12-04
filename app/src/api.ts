@@ -49,6 +49,8 @@ export interface Stats {
   accounts?: number;
   transactions?: number;
   teamActionsExcluded?: number;
+  source?: "snapshot";
+  snapshotAt?: string;
 }
 export interface LeaderRow { tgId: string; username: string | null; pubkey: string; netUsdc: number }
 export interface PricePoint { ts: number; price: number }

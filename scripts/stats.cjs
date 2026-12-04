@@ -36,6 +36,11 @@ function teamWallets() {
       try { set.add(Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")))).publicKey.toBase58()); } catch {}
     }
   }
+  try { // data/team-wallets.txt: committed list of test wallets (public keys)
+    for (const line of fs.readFileSync(path.join(__dirname, "..", "data", "team-wallets.txt"), "utf8").split("\n")) {
+      const k = line.trim(); if (k && !k.startsWith("#")) set.add(new PublicKey(k).toBase58());
+    }
+  } catch (e) { if (e.code !== "ENOENT") throw e; }
   for (const k of String(process.env.TEAM_WALLETS || "").split(",").map((s) => s.trim()).filter(Boolean)) set.add(new PublicKey(k).toBase58());
   return [...set];
 }

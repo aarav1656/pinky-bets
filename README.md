@@ -14,7 +14,7 @@ Pinky turns an argument into a pm-AMM pot on Solana, settled from the scoreboard
 
 1. Open https://pinky-lac.vercel.app in a browser. A burner wallet is created for you, or connect Phantom or Solflare on devnet.
 2. The Board lists the live house markets with pm-AMM prices read from chain.
-3. Take the mUSDC from the in-app faucet. A few thousandths of devnet SOL pays the fees.
+3. Open the wallet chip, tap **Get 1,000 mUSDC** (the in-app faucet, once an hour per wallet), then copy your address from the same sheet and request devnet SOL for the fees at https://faucet.solana.com (choose Devnet, paste the address). A few thousandths of a SOL covers dozens of trades.
 4. Open a market, buy YES or NO with 5 mUSDC: the transaction confirms and the price moves.
 5. Open the settled bet [/proof/YUnj93…](https://pinky-lac.vercel.app/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y): the ESPN fields that decided it, the resolve and settle transactions. `/stats` shows wallets, trades and volume counted from chain.
 6. Run `pnpm e2e` to watch the full lifecycle on devnet: create, stake, launch, trade, resolve, settle, claim.

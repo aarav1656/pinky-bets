@@ -627,13 +627,14 @@
    "62ZkG8uGm7B9JSfKPNcLxc15XbnkwkA1RDx64FJotycx",
    "3u4QART5NUUYqXitpbATQ6rEpottrP4G5iahoPXiCRiR",
    "4T7kdTeKmXi3nTormaEXb32joCJUsVw83c6ykBFs9nuh",
+   "7TyzZX63Cv68SvtcitCxgJLBgbnw8ENew3M65ZDzKwps",
    "H8PJAixtP1gf1o4KcQb2LJSwnNGdTVxAiZQL2jmio4Uv"
   ],
-  "computedFromChainAt": "2026-12-04T23:15:23.271Z",
-  "slot": 529545465,
+  "computedFromChainAt": "2026-12-04T23:43:47.697Z",
+  "slot": 529552544,
   "accounts": 6,
-  "transactions": 18,
-  "teamActionsExcluded": 9
+  "transactions": 21,
+  "teamActionsExcluded": 12
  },
  "config": {
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
@@ -643,5 +644,5 @@
   "cluster": "devnet",
   "keeper": "H3J6ayFKuxTvnDkAy3LUxuL9sngBYK5AxYozC8jsnFr9"
  },
- "exportedAt": "2026-12-04T23:15:23.272Z"
+ "exportedAt": "2026-12-04T23:43:47.701Z"
 }

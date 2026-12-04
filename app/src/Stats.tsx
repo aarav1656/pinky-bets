@@ -9,7 +9,7 @@ export function StatsPage() {
   return (
     <div className="detail">
       <h1 className="page-title">The till, counted from chain</h1>
-      <p className="lede">Every number below is recomputed from devnet accounts and transactions. Our own wallets are left out and listed.</p>
+      <p className="lede">{d?.source === "snapshot" ? "A snapshot of the on-chain count, taken " + new Date(d.snapshotAt ?? "").toLocaleString() + ". " : "Every number below is recomputed from devnet accounts and transactions. "}Our own wallets are left out and listed.</p>
       {!st.loaded && !d && <p className="note" role="status">Counting from chain…</p>}
       {st.error && !d && <Empty title="The counter is not answering">The stats are computed on the server from chain reads. This page retries every half minute.</Empty>}
       {d && (
