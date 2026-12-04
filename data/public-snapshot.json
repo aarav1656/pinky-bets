@@ -1,6 +1,30 @@
 {
  "cards": [
   {
+   "pubkey": "YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y",
+   "kind": "bet",
+   "market": "8gRk17VWRSfgNjVpH7j4uBVYFNWvJPtjGFSdP42GiWSc",
+   "name": "Chiefs beat Rams (e2e)",
+   "descriptor": {
+    "kind": "sports",
+    "league": "nfl",
+    "eventId": "401873096",
+    "pickTeamId": "12",
+    "pickName": "Kansas City Chiefs",
+    "sport": "NFL"
+   },
+   "endTs": 1796425988,
+   "commitEndTs": 1796425088,
+   "status": "resolved",
+   "winningSide": "yes",
+   "chatId": null,
+   "messageId": null,
+   "creatorTg": null,
+   "createTx": "5DMSeA7RCNofxbX1eWeyMMshCDf5gyvTTEHjRztqQNhcYMtJqHaKA6a9JKVEvUTdUpvByaCVzYMrU6qgukNAKVfu",
+   "createdAt": 1796426064,
+   "sourceLabel": "ESPN"
+  },
+  {
    "pubkey": "4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL",
    "kind": "house",
    "market": "4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL",
@@ -95,7 +119,45 @@
    "sourceLabel": "ESPN"
   }
  ],
- "resolutions": {},
+ "resolutions": {
+  "YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y": {
+   "descriptor": {
+    "kind": "sports",
+    "league": "nfl",
+    "eventId": "401873096",
+    "pickTeamId": "12",
+    "pickName": "Kansas City Chiefs",
+    "sport": "NFL"
+   },
+   "side": "yes",
+   "proof": {
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096",
+    "status": "STATUS_FINAL",
+    "completed": true,
+    "teams": [
+     {
+      "abbr": "LAR",
+      "score": 10,
+      "winner": false
+     },
+     {
+      "abbr": "KC",
+      "score": 17,
+      "winner": true
+     }
+    ],
+    "score": "LAR 10 | KC 17 winner",
+    "picked": "12",
+    "reads": 2,
+    "gapMs": 60000
+   },
+   "txs": {
+    "resolve": "661FgQoZV3jayZNwZQNKsqntMJMvVshQwhjxas5TY69UmYBbdrdaXrhXgRHw1Sv8QdzFk7fainBs6xnguzvjCHcf",
+    "settle": "2KypGq1eAwZsfYaCJRBK6ZjojhqZG1QeP3ZUTyc2cEXcGM8uJeUnhx2qMVKLBnTvnu1SxiWwqunyjjCx4qo11dWf"
+   },
+   "resolvedAt": 1796426064
+  }
+ },
  "samples": {
   "4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL": [
    {
@@ -173,6 +235,42 @@
    {
     "ts": 1796422946,
     "price": 0.48915465548063713
+   },
+   {
+    "ts": 1796423006,
+    "price": 0.4891525994685536
+   },
+   {
+    "ts": 1796423066,
+    "price": 0.4891505422867163
+   },
+   {
+    "ts": 1796423186,
+    "price": 0.48914642440934286
+   },
+   {
+    "ts": 1796423246,
+    "price": 0.4891443637115829
+   },
+   {
+    "ts": 1796423306,
+    "price": 0.48914230183962204
+   },
+   {
+    "ts": 1796423366,
+    "price": 0.4891402387923455
+   },
+   {
+    "ts": 1796423426,
+    "price": 0.4891381745686359
+   },
+   {
+    "ts": 1796423486,
+    "price": 0.4891361091673746
+   },
+   {
+    "ts": 1796423546,
+    "price": 0.48913404258744164
    }
   ],
   "34bDvXTVGj2dunkfxWEHBSPRkZ4vLUnZRiKyxkRZ7Lhm": [
@@ -251,6 +349,42 @@
    {
     "ts": 1796422946,
     "price": 0.7507563115880518
+   },
+   {
+    "ts": 1796423006,
+    "price": 0.7507949085369963
+   },
+   {
+    "ts": 1796423066,
+    "price": 0.7508335231240707
+   },
+   {
+    "ts": 1796423186,
+    "price": 0.7509108052656758
+   },
+   {
+    "ts": 1796423246,
+    "price": 0.7509494728467733
+   },
+   {
+    "ts": 1796423306,
+    "price": 0.7509881581191353
+   },
+   {
+    "ts": 1796423366,
+    "price": 0.7510268610960796
+   },
+   {
+    "ts": 1796423426,
+    "price": 0.7510655817909385
+   },
+   {
+    "ts": 1796423486,
+    "price": 0.7511043202170573
+   },
+   {
+    "ts": 1796423546,
+    "price": 0.7511430763877958
    }
   ],
   "Hf6VJemdRP2M53JMgzauLgtUQJVGgbaDTvcvjazaAkde": [
@@ -329,6 +463,42 @@
    {
     "ts": 1796422946,
     "price": 0.5576500355839951
+   },
+   {
+    "ts": 1796423006,
+    "price": 0.5576568885109179
+   },
+   {
+    "ts": 1796423066,
+    "price": 0.5576637438822254
+   },
+   {
+    "ts": 1796423186,
+    "price": 0.5576774619638107
+   },
+   {
+    "ts": 1796423246,
+    "price": 0.5576843246769989
+   },
+   {
+    "ts": 1796423306,
+    "price": 0.5576911898403933
+   },
+   {
+    "ts": 1796423366,
+    "price": 0.557698057455452
+   },
+   {
+    "ts": 1796423426,
+    "price": 0.557704927523635
+   },
+   {
+    "ts": 1796423486,
+    "price": 0.5577118000464025
+   },
+   {
+    "ts": 1796423546,
+    "price": 0.5577186750252169
    }
   ],
   "3f2smHNFzu3DRFfSKStuSoayx8LqqdgSqsfq9vNrn1wL": [
@@ -407,6 +577,42 @@
    {
     "ts": 1796422946,
     "price": 0.7169581842253658
+   },
+   {
+    "ts": 1796423006,
+    "price": 0.7169790322047581
+   },
+   {
+    "ts": 1796423066,
+    "price": 0.7169998861634018
+   },
+   {
+    "ts": 1796423186,
+    "price": 0.71704161202981
+   },
+   {
+    "ts": 1796423246,
+    "price": 0.7170624839432624
+   },
+   {
+    "ts": 1796423306,
+    "price": 0.7170833618473424
+   },
+   {
+    "ts": 1796423366,
+    "price": 0.7171042457448985
+   },
+   {
+    "ts": 1796423426,
+    "price": 0.7171251356387818
+   },
+   {
+    "ts": 1796423486,
+    "price": 0.7171460315318444
+   },
+   {
+    "ts": 1796423546,
+    "price": 0.717166933426941
    }
   ]
  },
@@ -423,11 +629,11 @@
    "4T7kdTeKmXi3nTormaEXb32joCJUsVw83c6ykBFs9nuh",
    "H8PJAixtP1gf1o4KcQb2LJSwnNGdTVxAiZQL2jmio4Uv"
   ],
-  "computedFromChainAt": "2026-12-04T22:22:40.867Z",
-  "slot": 529532315,
-  "accounts": 4,
-  "transactions": 5,
-  "teamActionsExcluded": 5
+  "computedFromChainAt": "2026-12-04T23:15:23.271Z",
+  "slot": 529545465,
+  "accounts": 6,
+  "transactions": 18,
+  "teamActionsExcluded": 9
  },
  "config": {
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
@@ -437,5 +643,5 @@
   "cluster": "devnet",
   "keeper": "H3J6ayFKuxTvnDkAy3LUxuL9sngBYK5AxYozC8jsnFr9"
  },
- "exportedAt": "2026-12-04T22:22:40.868Z"
+ "exportedAt": "2026-12-04T23:15:23.272Z"
 }

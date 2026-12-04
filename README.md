@@ -16,7 +16,7 @@ Pinky turns an argument into a pm-AMM pot on Solana, settled from the scoreboard
 2. The Board lists the live house markets with pm-AMM prices read from chain.
 3. Take the mUSDC from the in-app faucet. A few thousandths of devnet SOL pays the fees.
 4. Open a market, buy YES or NO with 5 mUSDC: the transaction confirms and the price moves.
-5. Open `/stats` to see wallets, trades and volume counted from chain.
+5. Open the settled bet [/proof/YUnj93…](https://pinky-lac.vercel.app/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y): the ESPN fields that decided it, the resolve and settle transactions. `/stats` shows wallets, trades and volume counted from chain.
 6. Run `pnpm e2e` to watch the full lifecycle on devnet: create, stake, launch, trade, resolve, settle, claim.
 
 ## How pm-AMM is used
@@ -28,7 +28,7 @@ Pinky is built on the pm-AMM bet vault (Paradigm's uniform-loss AMM for predicti
 | "bet?" accepted | `createBetVault` with the keeper as resolver and an allowlist for 1v1 bets |
 | A friend takes a side | `betCommit` |
 | Kickoff | `launchBetVault`: the pot slice becomes pm-AMM liquidity owned by the vault PDA |
-| The chat trades live | `swap` with slippage from `estimateSwapOutput`; half of the 2 percent fee flows back into the pot |
+| The chat trades live | `swap` with the output quoted from a simulation of the exact transaction; half of the 2 percent fee flows back into the pot |
 | Source final | `resolveBetVault`, then `settleBetVault` |
 | Payout | `claimBet` |
 | Never launched or referee no-show | `refundBet`, `voidBetVault` |
@@ -48,6 +48,7 @@ pnpm server         # HTTP API plus the built app (also in any browser with Phan
 pnpm keeper         # launch, sample, resolve, settle loop
 pnpm bot            # grammY bot, HTTP API and keeper loop
 pnpm deploy:web     # export the public snapshot and deploy the web app
+pnpm e2e:swap       # swap on a market whose last accrual is minutes old, first-attempt landing
 pnpm judge-flow     # fresh wallet, gas drip, buy YES, price moves, against a running server
 ```
 
@@ -64,12 +65,13 @@ Unit checks: `pnpm test:parse`, `pnpm test:cards`, `pnpm test:link`, `pnpm test:
 
 ## Evidence on devnet
 
-The end to end run creates a bet vault, takes Alice 70 YES and Bob 30 NO, launches it at 70 percent, lets Carol buy 20 mUSDC of YES (price 0.7009 to 0.8043), resolves from the final ESPN scoreboard (KC 17, LAR 10) through the same resolver module the keeper runs, settles, and pays out: Alice +24.13, Bob -30.00, Carol +5.67, both vaults at 0.0000. With the winner mapped to the wrong side the same script fails four assertions (Alice -70.00).
+The end to end run creates a bet vault, takes Alice 70 YES and Bob 30 NO, launches it at 70 percent, lets Carol buy 20 mUSDC of YES (price 0.7004 to 0.8143), resolves from the final ESPN scoreboard (KC 17, LAR 10) through the same resolver module the keeper runs, settles, and pays out: Alice +24.00, Bob -30.00, Carol +5.80, both vaults at 0.0000. The resolution is stored and published at [/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y](https://pinky-lac.vercel.app/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y) with the ESPN fields that decided it and the resolve and settle transactions. With the winner mapped to the wrong side the same script fails four assertions (Alice -70.00).
 
-- Bet vault `DtJq8zNaWNoVdw9EWaZacptUAhY1WYC7RRgEjg65sBka`, market `6K6fvb5i3wevLP5P9YkMbnCiREQmER2Nz5y7QLZfwiwv`
-- [launchBetVault](https://solscan.io/tx/4vuP6LghUVqb1VHL9h3Ue9eFqLmvG5U9UpcPdpeFrxr5MF8Y4gnCyq4ayUvCD6F2ojm11gSXppAEeEPMzTbtfJrk?cluster=devnet), [swap](https://solscan.io/tx/8jQNcvXtzeC4kkgBs2AUM9xRHSHyyiJVcGyEse6onn9q1NqkRpf5b6UJzJbXSWhBCV8FJidVtFEifeKADhgPQe9?cluster=devnet), [resolveBetVault](https://solscan.io/tx/3hEY5Fczr3ivr2goKxU9DbWo9YkCQro1Ao4otN15USfHeHcYeGd95MVxAbhhAXTPTBHregeVFYLSZFqVfaCt458Q?cluster=devnet), [settleBetVault](https://solscan.io/tx/B3hkA4Z8NGodZ7JhfEezgEBeRaXNeK1S3cs72XW2TtyturkTzcFHWwYY3Dtfp3MB5FZnQpjaNZ4otawzWrXNMfQ?cluster=devnet), [claimBet](https://solscan.io/tx/8tkdCyHo8dprL9eoPZGKv7x6opyLzjBtBSh5DNhJm1PinfYQr9vWcHReGE36qprEHED7kWTTvbPUyJgvQ8zZowZ?cluster=devnet)
+- Bet vault `YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y`, market `8gRk17VWRSfgNjVpH7j4uBVYFNWvJPtjGFSdP42GiWSc`
+- [launchBetVault](https://solscan.io/tx/3Y9wPvpKrFXktZpQQUTm7HmCRHJfow99ryeRxz1wM9xX5dUqoWjqAwpz2annFxsPbRaFgLrfvumjL6G8bXpY8k1S?cluster=devnet), [swap](https://solscan.io/tx/YLzQ4E61P3HeYUWe67JQtfWJnDkDfQvvqxwiMK3kL2Bz3UyPMybZiiat7LWjsoVSEvKk9k9YpuPP3Lth4Xj7TBJ?cluster=devnet), [resolveBetVault](https://solscan.io/tx/661FgQoZV3jayZNwZQNKsqntMJMvVshQwhjxas5TY69UmYBbdrdaXrhXgRHw1Sv8QdzFk7fainBs6xnguzvjCHcf?cluster=devnet), [settleBetVault](https://solscan.io/tx/2KypGq1eAwZsfYaCJRBK6ZjojhqZG1QeP3ZUTyc2cEXcGM8uJeUnhx2qMVKLBnTvnu1SxiWwqunyjjCx4qo11dWf?cluster=devnet), [claimBet](https://solscan.io/tx/3A8G56KrsVcugFysz2EkyTdrnD6JseXxqhTbahHHS9jeJH3ezyc4NJgBxdgr5ZLyruabBXVQsYydD1SReXN6ajaB?cluster=devnet)
 - Live house board: Arsenal beat Spurs `4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL`, Lions beat Falcons `34bDvXTVGj2dunkfxWEHBSPRkZ4vLUnZRiKyxkRZ7Lhm`, Seahawks beat Cowboys `3f2smHNFzu3DRFfSKStuSoayx8LqqdgSqsfq9vNrn1wL`, SOL above $60 `Hf6VJemdRP2M53JMgzauLgtUQJVGgbaDTvcvjazaAkde`, each seeded from the de-vigged DraftKings moneyline or the Pyth spot.
-- A first-time visitor wallet with no SOL gets a gas drip, buys YES on the Lions market and moves it from 72.92 to 75.00 percent ([swap](https://solscan.io/tx/5cci2fjr8YkowqWFT6ykphTqGYvsqqnoDv7BUc4xYqDn1y51B62b7dVMXvL6v76LcUozGACcoqqyPLh4grHvus4i?cluster=devnet)).
+- A buy made from the public web app by a fresh burner wallet on the Lions market: [finalized swap](https://solscan.io/tx/58c4PZawznfFzgUBtQnufj6ZDowfyGZTbMzwMK93esk2CkPqwZDMN46mwPddJGNRTECWEcpZagdRLjJ2wi678h3U?cluster=devnet).
+- Swaps quote from a devnet simulation of the exact transaction, because the program accrues LP yield before it prices a swap. On a market last touched 35 minutes earlier the program pays 5.79 YES for 3 mUSDC where a formula over the stored reserves says 6.74; the simulated quote lands on the first attempt ([swap](https://solscan.io/tx/bNASm8zzMTN7G9zFeCN9eCPKWrBbwBHn1L2cFfxxmyiFKTXwFVZ4bwrZwzEX8rhpaA2Hsmxj3CcWP5a5FHJ7cjH?cluster=devnet)) and the formula quote reverts with SlippageExceeded (`pnpm e2e:swap`, `E2E_LEGACY_QUOTE=1 pnpm e2e:swap`).
 
 ## Sources of truth
 
