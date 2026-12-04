@@ -9,7 +9,7 @@
     "test:link": "node scripts/test-link.cjs",
     "test:parse": "node scripts/test-parse.cjs",
     "test:cards": "node scripts/test-cards.cjs",
-    "e2e": "node scripts/e2e.cjs",
+    "e2e": "node scripts/e2e.cjs && node scripts/e2e-swap.cjs",
     "e2e:flip": "E2E_FLIP=1 node scripts/e2e.cjs",
     "app:dev": "pnpm --dir app dev",
     "app:build": "pnpm --dir app build",
@@ -19,7 +19,9 @@
     "seed": "node scripts/seed.cjs",
     "stats": "node scripts/stats.cjs",
     "judge-flow": "node scripts/judge-flow.cjs",
-    "test:seed": "node scripts/test-seed-math.cjs"
+    "deploy:web": "node scripts/export-snapshot.cjs && vercel deploy --prod --yes",
+    "test:seed": "node scripts/test-seed-math.cjs",
+    "e2e:swap": "node scripts/e2e-swap.cjs"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.2.2",

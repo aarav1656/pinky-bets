@@ -162,16 +162,15 @@ async function sweepSol(w, keeper) {
 
   // 4. Carol trades 20 mUSDC of YES, fee-aware minOut
   // minOut is time dependent (lEff shrinks as expiry nears): recompute from a fresh read right before each attempt
+  // minOut comes from a simulation of the exact swap (the program accrues LP yield before pricing), re-quoted on SlippageExceeded
   let p0, p1, minOut, swapSig, now, m2;
-  for (let attempt = 1; ; attempt++) {
+  {
     const m = await R("fetchMarket", () => kc.fetchMarket(market));
     now = Math.floor(Date.now() / 1000);
     p0 = c.marketPrice(m, now);
-    minOut = c.minOutBuy(m, "yes", 20_000_000, 0.01, now);
-    try { swapSig = await R("swap", () => carol.client.send.swap(market, "usdcToYes", 20_000_000, minOut)); break; } catch (e) {
-      if (attempt >= 3 || !/SlippageExceeded|0x1777/.test(String((e && e.logs && e.logs.join(" ")) || (e && e.message) || e))) throw e;
-      log("  swap slippage, repricing (attempt " + attempt + ")");
-    }
+    const bought = await c.buy(carol.client, carol.pk, market, "yes", 20_000_000, 0.01);
+    swapSig = bought.signature;
+    minOut = Math.floor(bought.quotedOut * 0.99);
   }
   rec("swap Carol usdcToYes 20", swapSig);
   await c.sleep(1500);
@@ -193,11 +192,19 @@ async function sweepSol(w, keeper) {
   if (FLIP) log("E2E_FLIP: resolver said " + res.side + ", sending " + sideToSend + " to resolveBetVault");
   rec("resolveBetVault " + sideToSend, await until("resolveBetVault", () => kc.send.resolveBetVault(vault, sideToSend)));
   await c.sleep(1500);
-  rec("settleBetVault", await R("settle", () => kc.send.settleBetVault(vault)));
+  const resolveSig = txs[txs.length - 1].sig;
+  const settleSig = rec("settleBetVault", await R("settle", () => kc.send.settleBetVault(vault)));
   await c.sleep(1500);
   const v2 = await R("fetchBetVault", () => kc.fetchBetVault(vault));
   log("settled:", v2.settled, "winningSide", v2.winningSide, "payoutPool", v2.payoutPool && v2.payoutPool.toString());
   check("on-chain winning side equals the resolver's side", (res.side === "yes" ? 1 : 2) === Number(v2.winningSide), "winningSide " + v2.winningSide + " vs resolver " + res.side);
+  if (!FLIP) { // the app's /proof page reads this: a settled bet with the source fields that decided it
+    const store = require("../lib/store.cjs");
+    store.upsertCard({ pubkey: created.betVaultPda, kind: "bet", market: launched.marketPda, name: "Chiefs beat Rams (e2e)", descriptor: DESCRIPTOR, endTs: marketEnd, commitEndTs: commitEnd, status: "resolved", createTx: created.signature });
+    store.setCard(created.betVaultPda, { market: launched.marketPda, status: "resolved", winning_side: res.side });
+    store.saveResolution({ pubkey: created.betVaultPda, descriptor: DESCRIPTOR, side: res.side, proof: res.proof, txs: { resolve: resolveSig, settle: settleSig } });
+    log("resolution stored: /proof/" + created.betVaultPda);
+  }
 
   const claim = async (label, w, fn) => {
     try { rec(label, await R(label, fn)); } catch (e) { log(label + " not paid: " + String((e && (e.logs && e.logs.join(" | ") || e.message)) || e).slice(0, 160)); }

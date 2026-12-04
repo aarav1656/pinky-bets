@@ -1,5 +1,6 @@
 import { Connection, PublicKey, LAMPORTS_PER_SOL } from "@solana/web3.js";
-import { getAssociatedTokenAddressSync } from "@solana/spl-token";
+import { ComputeBudgetProgram, TransactionMessage, VersionedTransaction } from "@solana/web3.js";
+import { getAssociatedTokenAddressSync, createAssociatedTokenAccountIdempotentInstruction } from "@solana/spl-token";
 import { PmAmmClient, solscanTxUrl, solscanAccountUrl, type MarketAccount, type BetVaultAccount, type BetPositionAccount } from "@pm-amm/sdk";
 import { i80f48ToNumber, priceFromReserves, estimateSwapOutput } from "@pm-amm/sdk/math";
 import { cfg, PROGRAM_ID, RPC_FALLBACKS, USDC_MINT } from "./config";
@@ -71,6 +72,33 @@ export function quoteBuy(v: MarketView, side: "yes" | "no", usdc: number): Quote
 }
 
 
+
+/**
+ * Exact output of a USDC buy, read from a devnet simulation of the very swap that will be sent.
+ * The program accrues LP yield before it prices a swap, so reserves on chain are stale by up to the time since the
+ * last touch and a client formula over them overshoots: the simulation is the only quote that includes accrual.
+ */
+export async function simulateBuy(client: PmAmmClient, owner: PublicKey, market: PublicKey, side: "yes" | "no", amountMicro: number): Promise<number> {
+  const yes = client.yesMint(market), no = client.noMint(market);
+  const outMint = side === "yes" ? yes : no;
+  const outAta = getAssociatedTokenAddressSync(outMint, owner);
+  const swap = await client.ix.swap({ signer: owner, market, direction: side === "yes" ? "usdcToYes" : "usdcToNo", amountIn: amountMicro, minOutput: 0 });
+  const ixs = [
+    ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),
+    createAssociatedTokenAccountIdempotentInstruction(owner, getAssociatedTokenAddressSync(yes, owner), owner, yes),
+    createAssociatedTokenAccountIdempotentInstruction(owner, getAssociatedTokenAddressSync(no, owner), owner, no),
+    swap,
+  ];
+  const { blockhash } = await retry(() => connection.getLatestBlockhash("confirmed"));
+  const tx = new VersionedTransaction(new TransactionMessage({ payerKey: owner, recentBlockhash: blockhash, instructions: ixs }).compileToV0Message());
+  const [pre] = await retry(() => connection.getMultipleAccountsInfo([outAta], "confirmed"));
+  const sim = await retry(() => connection.simulateTransaction(tx, { sigVerify: false, replaceRecentBlockhash: true, commitment: "confirmed", accounts: { encoding: "base64", addresses: [outAta.toBase58()] } }));
+  if (sim.value.err) throw new Error("swap simulation failed: " + JSON.stringify(sim.value.err) + " " + (sim.value.logs ?? []).slice(-3).join(" | "));
+  const b64 = sim.value.accounts?.[0]?.data?.[0];
+  if (!b64) throw new Error("swap simulation returned no token account");
+  const post = tokenAmount(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+  return Math.floor((post - tokenAmount(pre?.data)) * 1e6 + 1e-6);
+}
 
 function tokenAmount(data: Uint8Array | undefined | null): number {
   if (!data || data.length < 72) return 0;

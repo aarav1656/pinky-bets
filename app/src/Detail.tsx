@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PublicKey } from "@solana/web3.js";
 import { mapAnchorError } from "@pm-amm/sdk";
 import { api, sideLabels, sourceLabel, type Card } from "./api";
@@ -6,7 +6,7 @@ import { cfg } from "./config";
 import { useCardState, type CardState } from "./cardstate";
 import { useLeaderboard, useNow, usePoll } from "./hooks";
 import { betPayout } from "./bet";
-import { fetchPositions, micro, money, nameOf, pct, quoteBuy, readTokenBals, short, viewMarket, reader, retry } from "./chain";
+import { fetchPositions, micro, money, nameOf, pct, quoteBuy, simulateBuy, readTokenBals, short, viewMarket, reader, retry } from "./chain";
 import { Link } from "./router";
 import { tg } from "./tg";
 import { Chip, Empty, PriceLine, Rope, Stamp, Countdown, SwearButton, TxLink } from "./ui";
@@ -160,7 +160,24 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
   const amount = custom !== "" ? Number(custom) : amt;
   const have = hub.balances?.usdc ?? 0;
 
-  const q = useMemo(() => (!commit && s.view ? quoteBuy(s.view, side, amount) : null), [commit, s.view, side, amount]);
+  const est = useMemo(() => (!commit && s.view ? quoteBuy(s.view, side, amount) : null), [commit, s.view, side, amount]);
+  // The exact output comes from a simulation of the real swap; the formula only stands in until it answers.
+  const [simOut, setSimOut] = useState<{ key: string; micro: number } | null>(null);
+  const simKey = side + ":" + amount + ":" + (s.marketPk ?? "");
+  useEffect(() => {
+    if (commit || !hub.client || !hub.publicKey || !s.marketPk || !(amount > 0) || (hub.balances?.usdc ?? 0) < amount || (hub.balances?.sol ?? 0) < 0.004) return;
+    let dead = false;
+    const t = setTimeout(() => {
+      simulateBuy(hub.client!, hub.publicKey!, new PublicKey(s.marketPk!), side, Math.round(amount * 1e6)).then((m) => { if (!dead) setSimOut({ key: simKey, micro: m }); }).catch(() => { /* the formula quote stays */ });
+    }, 450);
+    return () => { dead = true; clearTimeout(t); };
+  }, [commit, hub.client, hub.publicKey, hub.balances, s.marketPk, side, amount, simKey, s.view?.price]);
+  const q = useMemo(() => {
+    if (!est) return null;
+    if (!simOut || simOut.key !== simKey || simOut.micro <= 0) return est;
+    const tokens = simOut.micro / 1e6;
+    return { ...est, tokens, avgPrice: amount / tokens, minOutMicro: Math.floor(simOut.micro * 0.99), collect: tokens, profit: tokens - amount };
+  }, [est, simOut, simKey, amount]);
   const bet = commit && vault ? betPayout(micro(vault.yesTotal), micro(vault.noTotal), side, amount > 0 ? amount : 0, vault.lpBps) : null;
   const invite = !!vault && vault.allowlistLen > 0 && !!hub.publicKey && !vault.allowlist.slice(0, vault.allowlistLen).some((k) => k.equals(hub.publicKey!));
   const tooSmall = commit ? !(amount >= 1) : !(amount > 0);
@@ -177,9 +194,19 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
       if (commit) signature = await hub.client.send.betCommit(new PublicKey(s.pubkey), side, amount);
       else {
         if (!s.view || !s.marketPk) throw new Error("market not loaded");
-        const fresh = quoteBuy(viewMarket(s.market!, Math.floor(Date.now() / 1000)), side, amount);
-        if (!fresh) throw new Error("This size cannot be quoted. Try a smaller amount.");
-        signature = await hub.client.send.swap(new PublicKey(s.marketPk), side === "yes" ? "usdcToYes" : "usdcToNo", fresh.amountMicro, fresh.minOutMicro);
+        const mk = new PublicKey(s.marketPk), amountMicro = Math.round(amount * 1e6);
+        let last: unknown = null; signature = "";
+        for (let attempt = 0; attempt < 3 && !signature; attempt++) { // each attempt re-quotes from a fresh simulation
+          try {
+            const out = await simulateBuy(hub.client, hub.publicKey!, mk, side, amountMicro);
+            if (!(out > 0)) throw new Error("This size cannot be quoted. Try a smaller amount.");
+            signature = await hub.client.send.swap(mk, side === "yes" ? "usdcToYes" : "usdcToNo", amountMicro, Math.floor(out * 0.99));
+          } catch (e) {
+            last = e;
+            if (!/Slippage/i.test(String((e as Error)?.message ?? e) + JSON.stringify((e as { logs?: string[] })?.logs ?? []))) throw e;
+          }
+        }
+        if (!signature) throw last;
       }
       setSig(signature);
       tg.haptic("success");
