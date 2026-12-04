@@ -1,0 +1,15 @@
+{
+  "name": "pinky",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reply bet? in Telegram. Pinky turns the argument into a pm-AMM pot on Solana.",
+  "scripts": {},
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@pm-amm/sdk": "0.2.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0",
+    "grammy": "^1.48.0"
+  }
+}
