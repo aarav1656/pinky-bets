@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { pct, short, txUrl, acctUrl } from "./chain";
-import type { PricePoint } from "./api";
+import { sourceLabel, type Card, type PricePoint } from "./api";
+import { useScore } from "./hooks";
 import { tg } from "./tg";
 
 /** YES vs NO as a rope: blue strand is YES, graphite is NO, the red flag rides the live price. */
@@ -54,6 +55,22 @@ export function Clock({ to, now }: { to: number; now: number }) {
   if (left <= 0) return <span className="clock">closed</span>;
   const p = parts(left);
   return <span className="clock">{p.d > 0 ? p.d + "d " : ""}{two(p.h)}:{two(p.m)}:{two(p.s)}</span>;
+}
+
+const LIVE = /IN_PROGRESS|HALFTIME|END_PERIOD|FIRST_HALF|SECOND_HALF|OVERTIME|SHOOTOUT|EXTRA_TIME/;
+const DONE = /FINAL|FULL_TIME/;
+/** Source stamp plus the game state ESPN reports: LIVE only in progress, kickoff time before, FINAL after. */
+export function SourceTag({ card, tone = "red" }: { card: Card; tone?: "red" | "ink" }) {
+  const d = card.descriptor;
+  const sc = useScore(d.kind === "sports" ? d.league : "", d.kind === "sports" ? d.eventId : "", d.kind === "sports");
+  const label = card.sourceLabel ?? sourceLabel(d);
+  let chip: ReactNode = null;
+  if (d.kind !== "sports") chip = <Chip tone="good">trading</Chip>;
+  else if (sc.data) {
+    const s = sc.data.status;
+    chip = LIVE.test(s) ? <Chip tone="red">LIVE</Chip> : DONE.test(s) ? <Chip tone="ink">FINAL</Chip> : <Chip tone="warn">{sc.data.detail || "scheduled"}</Chip>;
+  }
+  return <><Stamp tone={tone} tilt={tone === "ink" ? 2 : -3}>{label}</Stamp>{chip}</>;
 }
 
 /** Rubber stamp. The ink-wobble filter lives once in App. */

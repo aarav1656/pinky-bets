@@ -5,7 +5,7 @@ import { Link } from "./router";
 import { tg } from "./tg";
 import { useCards, useLeaderboard, useMarketAccounts, useNow, useStats, useVaultAccounts } from "./hooks";
 import { micro, money, pct, short, viewMarket } from "./chain";
-import { Chip, Clock, Empty, Rope, Stamp, Countdown } from "./ui";
+import { Chip, Clock, Empty, Rope, SourceTag, Stamp, Countdown } from "./ui";
 import { useHub } from "./wallet";
 
 const verb = (c: Card) => (c.descriptor.kind === "sports" ? "the final whistle" : c.descriptor.kind === "oracle" ? "the price check" : c.descriptor.kind === "hackathon" ? "the count" : "the referee's call");
@@ -40,10 +40,16 @@ export function Board() {
   return (
     <div className="board">
       <section className="tabstrip" aria-label="On chain totals">
-        <div><b className="mono">{stats.data ? stats.data.wallets : "…"}</b><span>wallets at the table</span></div>
-        <div><b className="mono">{stats.data ? stats.data.commits : "…"}</b><span>pot stakes</span></div>
-        <div><b className="mono">{stats.data ? stats.data.swaps : "…"}</b><span>live trades</span></div>
-        <div><b className="mono">{stats.data ? money(stats.data.volumeUsdc) : "…"}</b><span>mUSDC through the till</span></div>
+        {stats.data && stats.data.wallets + stats.data.commits + stats.data.swaps + stats.data.volumeUsdc === 0 ? (
+          <p className="strip-invite">No trades yet. The first buy is yours.</p>
+        ) : (
+          <>
+            <div><b className="mono">{stats.data ? stats.data.wallets : "…"}</b><span>wallets at the table</span></div>
+            <div><b className="mono">{stats.data ? stats.data.commits : "…"}</b><span>pot stakes</span></div>
+            <div><b className="mono">{stats.data ? stats.data.swaps : "…"}</b><span>live trades</span></div>
+            <div><b className="mono">{stats.data ? money(stats.data.volumeUsdc) : "…"}</b><span>mUSDC through the till</span></div>
+          </>
+        )}
         <Link to="/stats" className="strip-link">Count it yourself</Link>
       </section>
 
@@ -59,8 +65,7 @@ export function Board() {
             <article className="slip-wrap">
               <div className="slip slip-feature">
                 <div className="slip-top">
-                  <Stamp tone="red">{featured.sourceLabel ?? sourceLabel(featured.descriptor)}</Stamp>
-                  <Chip tone="good">live</Chip>
+                  <SourceTag card={featured} />
                 </div>
                 <h3 className="slip-title"><Link to={"/m/" + featured.pubkey}>{featured.name}</Link></h3>
                 <Rope p={priceOf(featured) ?? 0.5} yes={sideLabels(featured.descriptor).yes} no={sideLabels(featured.descriptor).no} />
