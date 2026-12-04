@@ -1,0 +1,334 @@
+{
+  "capturedAt": "2026-12-04T20:49:32.209Z",
+  "league": "epl",
+  "day": "20261206",
+  "events": [
+    {
+      "league": "epl",
+      "eventId": "401879212",
+      "date": "2026-12-06T14:00Z",
+      "name": "Fulham at Everton",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "368",
+          "homeAway": "home",
+          "name": "Everton",
+          "short": "Everton",
+          "nick": "Everton",
+          "abbr": "EVE",
+          "score": 0,
+          "winner": false
+        },
+        {
+          "id": "370",
+          "homeAway": "away",
+          "name": "Fulham",
+          "short": "Fulham",
+          "nick": "Fulham",
+          "abbr": "FUL",
+          "score": 0,
+          "winner": false
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "open": {
+            "odds": "+130"
+          },
+          "close": {
+            "odds": "+135",
+            "link": {
+              "rel": [
+                "home",
+                "bets"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35114483%3Foutcomes%3D0ML87484088_1",
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "eng.1",
+                  "sport": "soccer",
+                  "gameId": 401879212,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          }
+        },
+        "away": {
+          "open": {
+            "odds": "+200"
+          },
+          "close": {
+            "odds": "+205",
+            "link": {
+              "rel": [
+                "away",
+                "bets"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35114483%3Foutcomes%3D0ML87484088_3",
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "eng.1",
+                  "sport": "soccer",
+                  "gameId": 401879212,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          }
+        },
+        "draw": {
+          "open": {
+            "odds": "+245"
+          },
+          "close": {
+            "odds": "+240",
+            "link": {
+              "rel": [
+                "draw",
+                "bets"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35114483%3Foutcomes%3D0ML87484088_2",
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "eng.1",
+                  "sport": "soccer",
+                  "gameId": 401879212,
+                  "betSide": "draw",
+                  "betType": "straight"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "league": "epl",
+      "eventId": "401878748",
+      "date": "2026-12-06T14:00Z",
+      "name": "Sunderland at Newcastle United",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "361",
+          "homeAway": "home",
+          "name": "Newcastle United",
+          "short": "Newcastle",
+          "nick": "Newcastle United",
+          "abbr": "NEW",
+          "score": 0,
+          "winner": false
+        },
+        {
+          "id": "366",
+          "homeAway": "away",
+          "name": "Sunderland",
+          "short": "Sunderland",
+          "nick": "Sunderland",
+          "abbr": "SUN",
+          "score": 0,
+          "winner": false
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "open": {
+            "odds": "-110"
+          },
+          "close": {
+            "odds": "-125",
+            "link": {
+              "rel": [
+                "home",
+                "bets"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35114482%3Foutcomes%3D0ML87484087_1",
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "eng.1",
+                  "sport": "soccer",
+                  "gameId": 401878748,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          }
+        },
+        "away": {
+          "open": {
+            "odds": "+280"
+          },
+          "close": {
+            "odds": "+350",
+            "link": {
+              "rel": [
+                "away",
+                "bets"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35114482%3Foutcomes%3D0ML87484087_3",
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "eng.1",
+                  "sport": "soccer",
+                  "gameId": 401878748,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          }
+        },
+        "draw": {
+          "open": {
+            "odds": "+265"
+          },
+          "close": {
+            "odds": "+275",
+            "link": {
+              "rel": [
+                "draw",
+                "bets"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35114482%3Foutcomes%3D0ML87484087_2",
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "eng.1",
+                  "sport": "soccer",
+                  "gameId": 401878748,
+                  "betSide": "draw",
+                  "betType": "straight"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "league": "epl",
+      "eventId": "401879209",
+      "date": "2026-12-06T16:30Z",
+      "name": "Arsenal at Tottenham Hotspur",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "367",
+          "homeAway": "home",
+          "name": "Tottenham Hotspur",
+          "short": "Spurs",
+          "nick": "Tottenham Hotspur",
+          "abbr": "TOT",
+          "score": 0,
+          "winner": false
+        },
+        {
+          "id": "359",
+          "homeAway": "away",
+          "name": "Arsenal",
+          "short": "Arsenal",
+          "nick": "Arsenal",
+          "abbr": "ARS",
+          "score": 0,
+          "winner": false
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "open": {
+            "odds": "+245"
+          },
+          "close": {
+            "odds": "+295",
+            "link": {
+              "rel": [
+                "home",
+                "bets"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35114484%3Foutcomes%3D0ML87484092_1",
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "eng.1",
+                  "sport": "soccer",
+                  "gameId": 401879209,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          }
+        },
+        "away": {
+          "open": {
+            "odds": "+105"
+          },
+          "close": {
+            "odds": "-105",
+            "link": {
+              "rel": [
+                "away",
+                "bets"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35114484%3Foutcomes%3D0ML87484092_3",
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "eng.1",
+                  "sport": "soccer",
+                  "gameId": 401879209,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          }
+        },
+        "draw": {
+          "open": {
+            "odds": "+260"
+          },
+          "close": {
+            "odds": "+255",
+            "link": {
+              "rel": [
+                "draw",
+                "bets"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35114484%3Foutcomes%3D0ML87484092_2",
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "eng.1",
+                  "sport": "soccer",
+                  "gameId": 401879209,
+                  "betSide": "draw",
+                  "betType": "straight"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1183 @@
+{
+  "capturedAt": "2026-12-04T20:49:31.018Z",
+  "league": "nfl",
+  "day": "20261206",
+  "events": [
+    {
+      "league": "nfl",
+      "eventId": "401873098",
+      "date": "2026-12-06T18:00Z",
+      "name": "Detroit Lions at Atlanta Falcons",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "1",
+          "homeAway": "home",
+          "name": "Atlanta Falcons",
+          "short": "Falcons",
+          "nick": "Falcons",
+          "abbr": "ATL",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "8",
+          "homeAway": "away",
+          "name": "Detroit Lions",
+          "short": "Lions",
+          "nick": "Lions",
+          "abbr": "DET",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "+254",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118088%3Foutcomes%3D0ML84695521_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873098,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "+154"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "-317",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118088%3Foutcomes%3D0ML84695521_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873098,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-185"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873100",
+      "date": "2026-12-06T18:00Z",
+      "name": "Jacksonville Jaguars at Chicago Bears",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "3",
+          "homeAway": "home",
+          "name": "Chicago Bears",
+          "short": "Bears",
+          "nick": "Bears",
+          "abbr": "CHI",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "30",
+          "homeAway": "away",
+          "name": "Jacksonville Jaguars",
+          "short": "Jaguars",
+          "nick": "Jaguars",
+          "abbr": "JAX",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "-166",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118040%3Foutcomes%3D0ML84695473_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873100,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-142"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "+140",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118040%3Foutcomes%3D0ML84695473_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873100,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "+120"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873097",
+      "date": "2026-12-06T18:00Z",
+      "name": "Cincinnati Bengals at Cleveland Browns",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "5",
+          "homeAway": "home",
+          "name": "Cleveland Browns",
+          "short": "Browns",
+          "nick": "Browns",
+          "abbr": "CLE",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "4",
+          "homeAway": "away",
+          "name": "Cincinnati Bengals",
+          "short": "Bengals",
+          "nick": "Bengals",
+          "abbr": "CIN",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "+289",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118090%3Foutcomes%3D0ML84695523_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873097,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "+180"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "-361",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118090%3Foutcomes%3D0ML84695523_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873097,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-218"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873102",
+      "date": "2026-12-06T18:00Z",
+      "name": "Washington Commanders at Tennessee Titans",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "10",
+          "homeAway": "home",
+          "name": "Tennessee Titans",
+          "short": "Titans",
+          "nick": "Titans",
+          "abbr": "TEN",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "28",
+          "homeAway": "away",
+          "name": "Washington Commanders",
+          "short": "Commanders",
+          "nick": "Commanders",
+          "abbr": "WSH",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "+169",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118239%3Foutcomes%3D0ML84695682_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873102,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-102"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "-202",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118239%3Foutcomes%3D0ML84695682_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873102,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-118"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873099",
+      "date": "2026-12-06T18:00Z",
+      "name": "Green Bay Packers at New Orleans Saints",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "18",
+          "homeAway": "home",
+          "name": "New Orleans Saints",
+          "short": "Saints",
+          "nick": "Saints",
+          "abbr": "NO",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "9",
+          "homeAway": "away",
+          "name": "Green Bay Packers",
+          "short": "Packers",
+          "nick": "Packers",
+          "abbr": "GB",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "+225",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118171%3Foutcomes%3D0ML84695604_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873099,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "+190"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "-274",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118171%3Foutcomes%3D0ML84695604_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873099,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-230"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873095",
+      "date": "2026-12-06T18:00Z",
+      "name": "San Francisco 49ers at New York Giants",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "19",
+          "homeAway": "home",
+          "name": "New York Giants",
+          "short": "Giants",
+          "nick": "Giants",
+          "abbr": "NYG",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "25",
+          "homeAway": "away",
+          "name": "San Francisco 49ers",
+          "short": "49ers",
+          "nick": "49ers",
+          "abbr": "SF",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "+271",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118107%3Foutcomes%3D0ML84695540_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873095,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "+136"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "-337",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118107%3Foutcomes%3D0ML84695540_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873095,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-162"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873101",
+      "date": "2026-12-06T18:00Z",
+      "name": "Los Angeles Chargers at Tampa Bay Buccaneers",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "27",
+          "homeAway": "home",
+          "name": "Tampa Bay Buccaneers",
+          "short": "Buccaneers",
+          "nick": "Buccaneers",
+          "abbr": "TB",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "24",
+          "homeAway": "away",
+          "name": "Los Angeles Chargers",
+          "short": "Chargers",
+          "nick": "Chargers",
+          "abbr": "LAC",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "-304",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118159%3Foutcomes%3D0ML84695592_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873101,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "+105"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "+247",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118159%3Foutcomes%3D0ML84695592_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873101,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-125"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873103",
+      "date": "2026-12-06T21:05Z",
+      "name": "Miami Dolphins at Denver Broncos",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "7",
+          "homeAway": "home",
+          "name": "Denver Broncos",
+          "short": "Broncos",
+          "nick": "Broncos",
+          "abbr": "DEN",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "15",
+          "homeAway": "away",
+          "name": "Miami Dolphins",
+          "short": "Dolphins",
+          "nick": "Dolphins",
+          "abbr": "MIA",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "-1560",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118275%3Foutcomes%3D0ML84695718_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873103,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-500"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "+890",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118275%3Foutcomes%3D0ML84695718_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873103,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "+380"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873104",
+      "date": "2026-12-06T21:05Z",
+      "name": "Philadelphia Eagles at Arizona Cardinals",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "22",
+          "homeAway": "home",
+          "name": "Arizona Cardinals",
+          "short": "Cardinals",
+          "nick": "Cardinals",
+          "abbr": "ARI",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "21",
+          "homeAway": "away",
+          "name": "Philadelphia Eagles",
+          "short": "Eagles",
+          "nick": "Eagles",
+          "abbr": "PHI",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "+177",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118116%3Foutcomes%3D0ML84695549_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873104,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "+330"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "-212",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118116%3Foutcomes%3D0ML84695549_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873104,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-425"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873106",
+      "date": "2026-12-06T21:25Z",
+      "name": "Carolina Panthers at Minnesota Vikings",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "16",
+          "homeAway": "home",
+          "name": "Minnesota Vikings",
+          "short": "Vikings",
+          "nick": "Vikings",
+          "abbr": "MIN",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "29",
+          "homeAway": "away",
+          "name": "Carolina Panthers",
+          "short": "Panthers",
+          "nick": "Panthers",
+          "abbr": "CAR",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "-314",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118161%3Foutcomes%3D0ML84695594_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873106,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-198"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "+255",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118161%3Foutcomes%3D0ML84695594_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873106,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "+164"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873105",
+      "date": "2026-12-06T21:25Z",
+      "name": "Buffalo Bills at New England Patriots",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "17",
+          "homeAway": "home",
+          "name": "New England Patriots",
+          "short": "Patriots",
+          "nick": "Patriots",
+          "abbr": "NE",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "2",
+          "homeAway": "away",
+          "name": "Buffalo Bills",
+          "short": "Bills",
+          "nick": "Bills",
+          "abbr": "BUF",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "+397",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118211%3Foutcomes%3D0ML84695644_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873105,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-115"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "-521",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118211%3Foutcomes%3D0ML84695644_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873105,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-105"
+          }
+        }
+      }
+    },
+    {
+      "league": "nfl",
+      "eventId": "401873107",
+      "date": "2026-12-07T01:20Z",
+      "name": "Houston Texans at Pittsburgh Steelers",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206",
+      "status": "STATUS_SCHEDULED",
+      "teams": [
+        {
+          "id": "23",
+          "homeAway": "home",
+          "name": "Pittsburgh Steelers",
+          "short": "Steelers",
+          "nick": "Steelers",
+          "abbr": "PIT",
+          "score": 0,
+          "winner": null
+        },
+        {
+          "id": "34",
+          "homeAway": "away",
+          "name": "Houston Texans",
+          "short": "Texans",
+          "nick": "Texans",
+          "abbr": "HOU",
+          "score": 0,
+          "winner": null
+        }
+      ],
+      "odds": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+          "close": {
+            "odds": "+114",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "home",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118062%3Foutcomes%3D0ML84695495_1",
+              "text": "Home Bet",
+              "shortText": "Home Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873107,
+                  "betSide": "home",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-102"
+          }
+        },
+        "away": {
+          "close": {
+            "odds": "-134",
+            "link": {
+              "language": "en-US",
+              "rel": [
+                "away",
+                "desktop",
+                "bets",
+                "draft-kings"
+              ],
+              "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118062%3Foutcomes%3D0ML84695495_3",
+              "text": "Away Bet",
+              "shortText": "Away Bet",
+              "isExternal": true,
+              "isPremium": false,
+              "tracking": {
+                "campaign": "betting-integrations",
+                "tags": {
+                  "league": "nfl",
+                  "sport": "football",
+                  "gameId": 401873107,
+                  "betSide": "away",
+                  "betType": "straight"
+                }
+              }
+            }
+          },
+          "open": {
+            "odds": "-118"
+          }
+        }
+      }
+    }
+  ]
+}
