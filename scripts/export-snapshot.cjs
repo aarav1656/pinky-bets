@@ -22,7 +22,7 @@ async function main() {
   if (!keeper) { try { keeper = C.loadKeeper().publicKey.toBase58(); } catch {} }
   const stats = await computeStats({ maxAgeMs: 0 });
   const snap = {
-    cards: all.map(cards.toApiCard), resolutions, samples, stats,
+    cards: all.map(cards.toApiCard), resolutions, samples, stats, statsCache: require("./stats.cjs").loadCache(),
     config: { programId: C.PROGRAM_ID.toBase58(), usdcMint: C.USDC_MINT.toBase58(), rpcUrl: "https://api.devnet.solana.com", faucetUrl: C.FAUCET_URL, cluster: "devnet", keeper },
     exportedAt: new Date().toISOString(),
   };

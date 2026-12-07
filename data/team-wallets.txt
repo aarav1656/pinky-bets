@@ -1,3 +1,4 @@
 # Team and test wallets excluded from the traction counts (public keys, one per line).
 7TyzZX63Cv68SvtcitCxgJLBgbnw8ENew3M65ZDzKwps
 H8PJAixtP1gf1o4KcQb2LJSwnNGdTVxAiZQL2jmio4Uv
+FvFZ1UqnauHUJ3TZUmMt8crB9iujVrp1832Zc58T3S3K
