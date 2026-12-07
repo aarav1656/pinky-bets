@@ -26,6 +26,7 @@ Read 2026-12-07 16:20 to 16:40 UTC. rs run `pinky-a-telegram-group-chat-betting-
 | Kalshi Social | Feed, shared positions, group chat leaderboards | Kalshi fees | partial | UNVERIFIED: rs chatgpt step 2 (help.kalshi.com 13823843, not re-fetched) |
 | PantaChat | Telegram group banter to Solana markets through a Mini App, creator funds a 50 USDC pool; hackathon and date unconfirmed | bettors | same | https://devpost.com/software/pantachat (independent check) |
 | predit.market | Market from any trend in under a minute; third-party snippet says pm-AMM | traders | partial | https://predit.market (independent check, pm-AMM use unverified) |
+| GG Live (hackathon) | Telegram bot @GGLiveSol_bot plus web, Dota 2 in-game markets, 1000 test USDC button, sponsored fees, public stats | bettors | partial | https://github.com/foxlernft/gg-live (field brief) |
 | takers (own entry) | Reply "bet?" on X becomes a pm-AMM bet | same bounty | same mechanic, other surface | /tmp/pmhack-judge/field.md |
 
 Note: PREDICT's own sponsor page lists "Markets between friends. The same mechanic in a Telegram group." as a suggested build (https://metadao.fi/companies/predict, via independent check), so other bounty entries likely share Pinky's idea.
