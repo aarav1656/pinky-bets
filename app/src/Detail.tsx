@@ -22,7 +22,7 @@ function errText(e: unknown): string {
   const s = String((e as Error)?.message ?? e);
   if (/429|Too Many Requests|rate limit/i.test(s)) return "The public devnet RPC is rate limiting right now. Nothing was sent, tap again in a few seconds.";
   if (/User rejected|rejected the request/i.test(s)) return "Cancelled in the wallet.";
-  if (/insufficient lamports|0x1\b|Attempt to debit/i.test(s)) return "Not enough devnet SOL for fees. Open the wallet and ask the faucet.";
+  if (/insufficient lamports|0x1\b|Attempt to debit/i.test(s)) return "Not enough devnet SOL for fees. Open the wallet and tap Get play money.";
   return s.length > 220 ? s.slice(0, 220) + "…" : s;
 }
 
@@ -249,7 +249,7 @@ function StakePanel({ s, labels }: { s: CardState; labels: { yes: string; no: st
 
       <SolHelp />
       {invite && <p className="note note-bad">This pot is invite-only and this wallet is not on the list.</p>}
-      {broke && !noClient && <p className="note note-bad">You hold {money(have)} mUSDC. Open the wallet and take 1,000 from the faucet.</p>}
+      {broke && !noClient && <p className="note note-bad">You hold {money(have)} mUSDC. Open the wallet and tap Get play money.</p>}
       <SwearButton
         label={(commit ? "Pinky swear " : "Buy ") + side.toUpperCase() + " · " + money(amount || 0) + " mUSDC"}
         disabled={noClient || noGas || tooSmall || broke || invite || (!commit && !q)}

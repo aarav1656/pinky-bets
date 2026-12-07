@@ -20,6 +20,7 @@
     "stats": "node scripts/stats.cjs",
     "judge-flow": "node scripts/judge-flow.cjs",
     "deploy:web": "node scripts/export-snapshot.cjs && vercel deploy --prod --yes",
+    "publish": "node scripts/publish.cjs",
     "test:seed": "node scripts/test-seed-math.cjs",
     "e2e:swap": "node scripts/e2e-swap.cjs"
   },
@@ -30,5 +31,10 @@
     "@solana/web3.js": "^1.99.0",
     "bs58": "^6.0.0",
     "grammy": "^1.48.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "rpc-websockets>uuid": "^9.0.1"
+    }
   }
 }

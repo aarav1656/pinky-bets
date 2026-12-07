@@ -11,3 +11,5 @@ app/test
 gtm
 scripts
 bot
+*.log
+.vercel

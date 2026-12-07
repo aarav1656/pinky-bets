@@ -101,7 +101,7 @@ export function WalletSheet({ onClose }: { onClose(): void }) {
         <SolHelp />
         {h.error && <p className="note note-bad">{h.error}</p>}
         <div className="sheet-actions">
-          <button type="button" className="btn btn-red" onClick={claim} disabled={busy || !pk}>{busy ? "Asking the faucet…" : "Get 1,000 mUSDC"}</button>
+          <button type="button" className="btn btn-red" onClick={claim} disabled={busy || !pk}>{busy ? "Funding the wallet…" : "Get play money"}</button>
           <button type="button" className="btn btn-sec" onClick={() => h.refresh()} disabled={!pk}>Refresh balances</button>
         </div>
 

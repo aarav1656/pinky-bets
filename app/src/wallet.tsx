@@ -74,10 +74,21 @@ export async function askGas(owner: PublicKey): Promise<string | null> {
   } catch { return "gas drip unreachable"; }
 }
 
+/** Pinky's own sponsor first (SOL for fees plus mUSDC in one transaction, no shared daily cap), the shared PREDICT faucet as the fallback. */
 export async function callFaucet(owner: PublicKey): Promise<FundOutcome> {
-  const out = await faucetCall(owner);
-  await askGas(owner);
-  return out;
+  try {
+    const r = await fetch(cfg.apiBase + "/api/sponsor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pubkey: owner.toBase58() }) });
+    const body = await r.json().catch(() => ({}));
+    if (r.ok && body.signature) { await confirmByPolling(body.signature); return { ok: true }; }
+    if (r.ok) return { ok: true };
+    const out = await faucetCall(owner);
+    if (out.ok) { await askGas(owner); return out; }
+    return { ok: false, reason: (body as { error?: string }).error ?? out.reason };
+  } catch {
+    const out = await faucetCall(owner);
+    await askGas(owner);
+    return out;
+  }
 }
 
 async function faucetCall(owner: PublicKey): Promise<FundOutcome> {
