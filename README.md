@@ -1,6 +1,6 @@
 # Pinky
 
-Pinky turns an argument into a pm-AMM pot on Solana, settled from the scoreboard. Live on devnet at **https://pinky-lac.vercel.app**.
+A friend pot becomes live pm-AMM liquidity at kickoff, so everyone else can trade the price while the game plays. The pot is the subsidy, and the scoreboard (ESPN, or Pyth for prices) settles it with the exact fields and transactions published. Live on Solana devnet at **https://pinky-lac.vercel.app**.
 
 ## What it does
 
@@ -12,12 +12,11 @@ Pinky turns an argument into a pm-AMM pot on Solana, settled from the scoreboard
 
 ## The judge's 60-second path
 
-1. Open https://pinky-lac.vercel.app in a browser. A burner wallet is created for you, or connect Phantom or Solflare on devnet.
-2. The Board lists the live house markets with pm-AMM prices read from chain.
-3. Open the wallet chip, tap **Get 1,000 mUSDC** (the in-app faucet, once an hour per wallet), then copy your address from the same sheet and request devnet SOL for the fees at https://faucet.solana.com (choose Devnet, paste the address). A few thousandths of a SOL covers dozens of trades.
-4. Open a market, buy YES or NO with 5 mUSDC: the transaction confirms and the price moves.
-5. Open the settled bet [/proof/YUnj93…](https://pinky-lac.vercel.app/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y): the ESPN fields that decided it, the resolve and settle transactions. `/stats` shows wallets, trades and volume counted from chain.
-6. Run `pnpm e2e` to watch the full lifecycle on devnet: create, stake, launch, trade, resolve, settle, claim.
+1. Open https://pinky-lac.vercel.app in a browser. A burner wallet is created and funded in the page: Pinky's own sponsor sends 25 mUSDC and 0.01 SOL for fees in one transaction, no external faucet.
+2. The Board lists the open house markets with pm-AMM prices read from chain, from a SOL price line to NFL, college football and Premier League games running through 2026-12-13.
+3. Open a market and buy YES or NO with 5 mUSDC: the transaction confirms in seconds, a Solscan link appears and the price moves.
+4. Open a settled card: [Arsenal 1-1 Spurs, NO](https://pinky-lac.vercel.app/proof/4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL), [Lions 20 Falcons 12, YES](https://pinky-lac.vercel.app/proof/34bDvXTVGj2dunkfxWEHBSPRkZ4vLUnZRiKyxkRZ7Lhm), and the [bet vault settled end to end](https://pinky-lac.vercel.app/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y). Each shows the ESPN fields that decided it and the resolve and settle transactions. `/stats` counts wallets, trades and volume from chain, with every team wallet excluded and listed.
+5. Run `pnpm e2e` to watch the full lifecycle on devnet: create, stake, launch, trade, resolve, settle, claim.
 
 ## How pm-AMM is used
 
@@ -45,7 +44,8 @@ pnpm e2e            # real devnet: create, stake, launch, trade, resolve, settle
 E2E_FLIP=1 pnpm e2e # the same run with the wrong side sent to resolve: must fail
 pnpm seed           # house board from live ESPN and Pyth reads (idempotent)
 pnpm server         # HTTP API plus the built app (also in any browser with Phantom or Solflare)
-pnpm keeper         # launch, sample, resolve, settle loop
+pnpm keeper         # launch, sample, resolve, settle loop (runs under launchd on the host)
+pnpm publish        # re-export the snapshot and deploy when receipts or stats changed
 pnpm bot            # grammY bot, HTTP API and keeper loop
 pnpm deploy:web     # export the public snapshot and deploy the web app
 pnpm e2e:swap       # swap on a market whose last accrual is minutes old, first-attempt landing
@@ -69,10 +69,10 @@ The end to end run creates a bet vault, takes Alice 70 YES and Bob 30 NO, launch
 
 - Bet vault `YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y`, market `8gRk17VWRSfgNjVpH7j4uBVYFNWvJPtjGFSdP42GiWSc`
 - [launchBetVault](https://solscan.io/tx/3Y9wPvpKrFXktZpQQUTm7HmCRHJfow99ryeRxz1wM9xX5dUqoWjqAwpz2annFxsPbRaFgLrfvumjL6G8bXpY8k1S?cluster=devnet), [swap](https://solscan.io/tx/YLzQ4E61P3HeYUWe67JQtfWJnDkDfQvvqxwiMK3kL2Bz3UyPMybZiiat7LWjsoVSEvKk9k9YpuPP3Lth4Xj7TBJ?cluster=devnet), [resolveBetVault](https://solscan.io/tx/661FgQoZV3jayZNwZQNKsqntMJMvVshQwhjxas5TY69UmYBbdrdaXrhXgRHw1Sv8QdzFk7fainBs6xnguzvjCHcf?cluster=devnet), [settleBetVault](https://solscan.io/tx/2KypGq1eAwZsfYaCJRBK6ZjojhqZG1QeP3ZUTyc2cEXcGM8uJeUnhx2qMVKLBnTvnu1SxiWwqunyjjCx4qo11dWf?cluster=devnet), [claimBet](https://solscan.io/tx/3A8G56KrsVcugFysz2EkyTdrnD6JseXxqhTbahHHS9jeJH3ezyc4NJgBxdgr5ZLyruabBXVQsYydD1SReXN6ajaB?cluster=devnet)
-- Live house board: Arsenal beat Spurs `4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL`, Lions beat Falcons `34bDvXTVGj2dunkfxWEHBSPRkZ4vLUnZRiKyxkRZ7Lhm`, Seahawks beat Cowboys `3f2smHNFzu3DRFfSKStuSoayx8LqqdgSqsfq9vNrn1wL`, SOL above $60 `Hf6VJemdRP2M53JMgzauLgtUQJVGgbaDTvcvjazaAkde`, each seeded from the de-vigged DraftKings moneyline or the Pyth spot.
+- Live house board: Vikings beat Patriots `Gdo6URMLuq8uCi2QBpoRQLigXAno3GWQ21X2a5TFQP8x`, Man City beat Chelsea `GMTpxrWr4afUmfdZxHLvVgfBvnX5FV5okWCLqb2rKQ4Q`, Army beat Navy `5fZEST2pbxxchpzrAaak56vej163Ku3Qps97ys3PBc4`, Chiefs beat Bengals `4FeoNAKp2Vgp1PgmFWtwvcDZegFLuhtFkSSeS2sYc8EG`, and the settled Arsenal beat Spurs `4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL`, Lions beat Falcons `34bDvXTVGj2dunkfxWEHBSPRkZ4vLUnZRiKyxkRZ7Lhm`, Seahawks beat Cowboys `3f2smHNFzu3DRFfSKStuSoayx8LqqdgSqsfq9vNrn1wL`, SOL above $60 `Hf6VJemdRP2M53JMgzauLgtUQJVGgbaDTvcvjazaAkde`, each seeded from the de-vigged DraftKings moneyline or the Pyth spot.
 - A buy made from the public web app by a fresh burner wallet on the Lions market: [finalized swap](https://solscan.io/tx/58c4PZawznfFzgUBtQnufj6ZDowfyGZTbMzwMK93esk2CkPqwZDMN46mwPddJGNRTECWEcpZagdRLjJ2wi678h3U?cluster=devnet).
 - Swaps quote from a devnet simulation of the exact transaction, because the program accrues LP yield before it prices a swap. On a market last touched 35 minutes earlier the program pays 5.79 YES for 3 mUSDC where a formula over the stored reserves says 6.74; the simulated quote lands on the first attempt ([swap](https://solscan.io/tx/bNASm8zzMTN7G9zFeCN9eCPKWrBbwBHn1L2cFfxxmyiFKTXwFVZ4bwrZwzEX8rhpaA2Hsmxj3CcWP5a5FHJ7cjH?cluster=devnet)) and the formula quote reverts with SlippageExceeded (`pnpm e2e:swap`, `E2E_LEGACY_QUOTE=1 pnpm e2e:swap`).
 
 ## Sources of truth
 
-Prices and positions are read from chain. Sports settle from the ESPN summary `STATUS_FINAL` and winner flag. Crypto prices settle from the Pyth price account on Solana, cross-checked against Coinbase. Every resolution is published at `/proof/<vault>` with the exact JSON fields.
+Prices and positions are read from chain. Sports settle from the ESPN summary once the event is completed and in its post-game state (`STATUS_FINAL`, or `STATUS_FULL_TIME` for soccer) and read the winner flag, confirmed by a second read a minute later. Crypto prices settle from the Pyth price account on Solana, cross-checked against Coinbase. Every resolution is published at `/proof/<vault>` with the exact JSON fields.

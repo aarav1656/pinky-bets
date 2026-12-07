@@ -63,11 +63,11 @@ function planSports(ev, nowTs) {
   };
 }
 
-async function collectSports(nowTs, log) {
+async function collectSports(nowTs, log, days = 3, afterTs = 0) {
   const plans = [], seen = new Set();
   const day0 = new Date(nowTs * 1000);
   for (const league of Object.keys(S.SPORTS)) {
-    for (let i = 0; i <= 3; i++) {
+    for (let i = 0; i <= days; i++) {
       const day = S.ymd(new Date(day0.getTime() + i * 86400000));
       let events;
       try { events = await S.espnScoreboard(league, day); } catch (e) { log("scoreboard " + league + " " + day + " failed: " + e.message); continue; }
@@ -75,6 +75,7 @@ async function collectSports(nowTs, log) {
         if (seen.has(ev.league + ev.eventId)) continue;
         seen.add(ev.league + ev.eventId);
         const p = planSports(ev, nowTs);
+        if (!p.skip && p.endTs < afterTs) p.skip = "ends before the --after cutoff";
         if (p.skip) { log("  skip " + league + " " + ev.name + ": " + p.skip); continue; }
         plans.push(p);
       }
@@ -118,12 +119,14 @@ function describe(p) {
 }
 
 function parseArgs(argv) {
-  const a = { dry: false, only: null, max: Infinity, deposit: 100 };
+  const a = { dry: false, only: null, max: Infinity, deposit: 100, days: 3, after: 0 };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--dry") a.dry = true;
     else if (argv[i] === "--only") a.only = String(argv[++i] || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
     else if (argv[i] === "--max") a.max = Number(argv[++i]);
     else if (argv[i] === "--deposit") a.deposit = Number(argv[++i]);
+    else if (argv[i] === "--days") a.days = Number(argv[++i]);
+    else if (argv[i] === "--after") a.after = Math.floor(Date.parse(argv[++i]) / 1000);
     else throw new Error("unknown flag " + argv[i]);
   }
   if (!(a.max > 0) || !(a.deposit > 0)) throw new Error("--max and --deposit need positive numbers");
@@ -135,7 +138,7 @@ async function main() {
   const log = (m) => console.log(m);
   const nowTs = Math.floor(Date.now() / 1000);
   log("seed " + new Date(nowTs * 1000).toISOString() + (args.dry ? " (dry run, nothing is sent)" : ""));
-  let plans = [...(await collectSports(nowTs, log)), ...(await collectOther(nowTs, log))];
+  let plans = [...(await collectSports(nowTs, log, args.days, args.after)), ...(args.after ? [] : await collectOther(nowTs, log))];
   if (args.only) plans = plans.filter((p) => args.only.some((s) => p.name.toLowerCase().includes(s)));
 
   const C = require("../lib/chain.cjs"), store = require("../lib/store.cjs"), M = require("../lib/markets.cjs");

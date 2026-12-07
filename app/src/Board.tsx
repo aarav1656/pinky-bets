@@ -39,6 +39,7 @@ export function Board() {
 
   return (
     <div className="board">
+      <p className="lede">A friend pot becomes live pm-AMM liquidity at kickoff, so everyone else can trade the price while the game plays. The pot is the subsidy, and the scoreboard settles it with the fields published.</p>
       <section className="tabstrip" aria-label="On chain totals">
         {stats.data && stats.data.wallets + stats.data.commits + stats.data.swaps + stats.data.volumeUsdc === 0 ? (
           <p className="strip-invite">No trades yet. The first buy is yours.</p>
@@ -96,7 +97,7 @@ export function Board() {
 
           <h2 className="rule-title"><span>{chat ? "This chat's pots" : "Pots on the table"}</span><small>friends' bets, winner takes it</small></h2>
           {cards.loaded && openPots.length === 0 && !cards.error && (
-            <Empty title="No pot is open">{tg.inside ? "Reply bet? to any message in the group and Pinky writes the slip." : "Open the Mini App from a group chat and reply bet? to a message to start one."}</Empty>
+            <Empty title="No pot is open">{tg.inside ? "Reply bet? to any message in the group and Pinky writes the slip." : "A friend pot lands here as a live market the moment it launches at kickoff."}</Empty>
           )}
           <div className="pots">
             {openPots.map((c, i) => {
