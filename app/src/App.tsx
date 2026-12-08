@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Board } from "./Board";
 import { Detail } from "./Detail";
+import { NewPot } from "./NewPot";
 import { ProofPage } from "./Proof";
 import { StatsPage } from "./Stats";
 import { WalletChip, WalletSheet } from "./WalletSheet";
@@ -35,6 +36,7 @@ export function App() {
         </Link>
         <nav aria-label="Main">
           <Link to="/" className={route.name === "board" ? "on" : ""}>The bar</Link>
+          <Link to="/new" className={route.name === "new" ? "on" : ""}>Start a pot</Link>
           <Link to="/stats" className={route.name === "stats" ? "on" : ""}>Stats</Link>
         </nav>
         <WalletChip onOpen={() => setSheet(true)} />
@@ -44,6 +46,7 @@ export function App() {
         {route.name === "market" && <Detail key={route.pubkey} pubkey={route.pubkey} />}
         {route.name === "proof" && <ProofPage key={route.pubkey} pubkey={route.pubkey} />}
         {route.name === "stats" && <StatsPage />}
+        {route.name === "new" && <NewPot />}
         {route.name === "missing" && <Empty title="No such page">Go back to the bar and pick a slip.</Empty>}
       </main>
       <footer className="footing">

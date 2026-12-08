@@ -21,7 +21,8 @@ export function Board() {
   const list = cards.data ?? [];
   const houses = list.filter((c) => c.kind === "house");
   const bets = list.filter((c) => c.kind === "bet");
-  const mAcc = useMarketAccounts(useMemo(() => houses.map((c) => c.pubkey), [houses.map((c) => c.pubkey).join(",")]));
+  const marketPks = [...houses.map((c) => c.pubkey), ...bets.flatMap((c) => (c.status === "launched" && c.market ? [c.market] : []))];
+  const mAcc = useMarketAccounts(useMemo(() => marketPks, [marketPks.join(",")]));
   const vAcc = useVaultAccounts(useMemo(() => bets.map((c) => c.pubkey), [bets.map((c) => c.pubkey).join(",")]));
 
   const openHouses = houses.filter((c) => c.status === "open" || c.status === "launched");
@@ -33,13 +34,14 @@ export function Board() {
   const rest = liveHouses.filter((c) => c !== featured).sort((a, b) => a.endTs - b.endTs);
 
   const priceOf = (c: Card): number | null => {
-    const m = mAcc.data?.[c.pubkey];
+    const m = mAcc.data?.[c.kind === "bet" ? c.market ?? "" : c.pubkey];
     return m ? viewMarket(m, now).price : null;
   };
 
   return (
     <div className="board">
       <p className="lede">A friend pot becomes live pm-AMM liquidity at kickoff, so everyone else can trade the price while the game plays. The pot is the subsidy, and the scoreboard settles it with the fields published.</p>
+      <p><Link to="/new" className="btn btn-red">Start a pot</Link></p>
       <section className="tabstrip" aria-label="On chain totals">
         {stats.data && stats.data.wallets + stats.data.commits + stats.data.swaps + stats.data.volumeUsdc === 0 ? (
           <p className="strip-invite">No trades yet. The first buy is yours.</p>
@@ -97,24 +99,27 @@ export function Board() {
 
           <h2 className="rule-title"><span>{chat ? "This chat's pots" : "Pots on the table"}</span><small>friends' bets, winner takes it</small></h2>
           {cards.loaded && openPots.length === 0 && !cards.error && (
-            <Empty title="No pot is open">{tg.inside ? "Reply bet? to any message in the group and Pinky writes the slip." : "A friend pot lands here as a live market the moment it launches at kickoff."}</Empty>
+            <Empty title="No pot is open">{tg.inside ? "Reply bet? to any message in the group and Pinky writes the slip." : <>Pick a game or a SOL strike and a side. <Link to="/new">Start a pot</Link> and it lands here.</>}</Empty>
           )}
           <div className="pots">
             {openPots.map((c, i) => {
               const v = vAcc.data?.[c.pubkey];
-              const y = v ? micro(v.yesTotal) : 0, n = v ? micro(v.noTotal) : 0;
-              const p = y + n > 0 ? y / (y + n) : 0.5;
+              const y = v ? micro(v.yesTotal) : c.stakes?.yes ?? 0, n = v ? micro(v.noTotal) : c.stakes?.no ?? 0;
+              const p = priceOf(c) ?? (y + n > 0 ? y / (y + n) : 0.5);
+              const live = v?.launched ?? c.status === "launched";
               const closing = v && !v.launched ? v.commitEndTs.toNumber() : c.endTs;
               return (
                 <article className="slip-wrap pot" key={c.pubkey} style={{ ["--tilt" as string]: (i % 2 ? 0.6 : -0.6) + "deg" }}>
                   <div className="slip slip-pot">
-                    <div className="slip-top"><Stamp tone="ink" tilt={2}>{c.sourceLabel ?? sourceLabel(c.descriptor)}</Stamp><Chip tone={v?.launched ? "good" : "warn"}>{v?.launched ? "trading" : "taking stakes"}</Chip></div>
+                    <div className="slip-top"><Stamp tone="ink" tilt={2}>{c.sourceLabel ?? sourceLabel(c.descriptor)}</Stamp><Chip tone={live ? "good" : "warn"}>{live ? "trading" : "taking stakes"}</Chip></div>
                     <h3 className="slip-title sm"><Link to={"/m/" + c.pubkey}>{c.name}</Link></h3>
                     <Rope p={p} size="sm" />
                     <div className="pot-foot">
+                      <span className="mono">{pct(p)} <small>YES</small></span>
                       <span className="mono">{money(y + n)} <small>mUSDC in the pot</small></span>
                       <Clock to={closing} now={now} />
                     </div>
+                    <Link to={"/m/" + c.pubkey} className="btn btn-sec btn-big">{live ? "Trade it" : "Take a side"}</Link>
                   </div>
                 </article>
               );

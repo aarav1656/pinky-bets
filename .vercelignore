@@ -10,6 +10,7 @@ test
 app/test
 gtm
 scripts
-bot
+bot/*
+!bot/cards.cjs
 *.log
 .vercel

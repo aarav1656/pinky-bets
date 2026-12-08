@@ -1,11 +1,12 @@
 import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
-export type Route = { name: "board" } | { name: "market"; pubkey: string } | { name: "proof"; pubkey: string } | { name: "stats" } | { name: "missing" };
+export type Route = { name: "board" } | { name: "market"; pubkey: string } | { name: "proof"; pubkey: string } | { name: "stats" } | { name: "new" } | { name: "missing" };
 
 export function parse(path: string): Route {
   const p = path.replace(/\/+$/, "") || "/";
   if (p === "/") return { name: "board" };
   if (p === "/stats") return { name: "stats" };
+  if (p === "/new") return { name: "new" };
   let m = p.match(/^\/m\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
   if (m) return { name: "market", pubkey: m[1] };
   m = p.match(/^\/proof\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);

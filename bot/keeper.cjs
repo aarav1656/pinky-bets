@@ -7,6 +7,7 @@ const store = require("../lib/store.cjs");
 const resolver = require("../lib/resolver.cjs");
 const S = require("../lib/sources.cjs");
 const M = require("../lib/markets.cjs");
+const pots = require("../lib/pots.cjs");
 
 const TICK_MS = 30000;
 const SAMPLE_EVERY = 60;
@@ -47,6 +48,18 @@ async function faucetTopup() {
   if (sol < 0.05) {
     try { log("airdrop", await C.connection.requestAirdrop(kp.publicKey, 1e9)); } catch (e) { log("airdrop refused:", String(e.message || e).slice(0, 100)); }
   }
+}
+
+/** Pots started on the web live on chain until the keeper records them. */
+async function adoptStep() {
+  let n = 0;
+  for (const p of await C.retry("listPots", () => pots.listPots())) {
+    if (store.getCard(p.pubkey)) continue;
+    store.upsertCard({ ...p, status: "open", market: null });
+    log("adopted web pot", p.name, p.pubkey, "launches at", new Date(p.commitEndTs * 1000).toISOString());
+    n++;
+  }
+  return n;
 }
 
 /** 2. Launch bet vaults whose commit window ended; mark refund when the vault can never launch. */
@@ -260,7 +273,7 @@ async function tick(opts = {}) {
   busy = true;
   const out = {};
   try {
-    for (const [name, fn] of [["faucet", faucetTopup], ["launch", launchStep], ["sample", sampleStep], ["resolve", resolveStep], ["residuals", residualStep]]) {
+    for (const [name, fn] of [["faucet", faucetTopup], ["adopt", adoptStep], ["launch", launchStep], ["sample", sampleStep], ["resolve", resolveStep], ["residuals", residualStep]]) {
       try { out[name] = await fn(); } catch (e) { out[name] = "error: " + String(e.message || e).slice(0, 160); log(name, "step failed", out[name]); }
     }
   } finally { busy = false; }

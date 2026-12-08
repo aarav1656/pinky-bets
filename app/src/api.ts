@@ -22,7 +22,18 @@ export interface Card {
   createTx: string | null;
   createdAt: number;
   sourceLabel?: string;
+  stakes?: { yes: number; no: number };
 }
+export interface Line {
+  id: string;
+  descriptor: Descriptor;
+  name: string;
+  commitEndTs: number;
+  marketEndTs: number;
+  pYes: number;
+}
+export interface Lines { minStake: number; maxStake: number; sources: Line[] }
+export interface PotTx { tx: string; vault: string; hostStake: number }
 export interface Score {
   status: string;
   detail: string;
@@ -69,6 +80,13 @@ async function get<T>(path: string, timeoutMs = 12000): Promise<T> {
 
 export const api = {
   cards: () => get<Card[]>("/api/cards"),
+  lines: () => get<Lines>("/api/pots", 30000),
+  async newPot(sourceId: string, side: "yes" | "no", stake: number, pubkey: string): Promise<PotTx> {
+    const r = await fetch(cfg.apiBase + "/api/pots", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sourceId, side, stake, pubkey }), signal: AbortSignal.timeout(40000) });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw new ApiError(r.status, body.error ?? "pot builder answered " + r.status);
+    return body as PotTx;
+  },
   prices: (market: string, since = 0) => get<PricePoint[]>("/api/prices/" + market + "?since=" + since),
   score: (league: string, eventId: string) => get<Score>("/api/score?league=" + encodeURIComponent(league) + "&eventId=" + encodeURIComponent(eventId)),
   proof: (pubkey: string) => get<Proof>("/api/proof/" + pubkey),

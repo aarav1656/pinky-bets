@@ -133,6 +133,12 @@ async function api(req, res, url, opts) {
   let r;
   if (m === "GET" && p === "/api/config") r = config();
   else if (m === "GET" && p === "/api/cards") r = store.listCards().map(cards.toApiCard);
+  else if (p === "/api/pots") {
+    const pots = require("../lib/pots.cjs");
+    let body;
+    if (m === "POST") { try { body = JSON.parse(await readBody(req)); } catch (e) { if (e instanceof Http) throw e; throw new Http(400, "body is not JSON"); } }
+    try { r = await pots.handle(m, body, req.socket.remoteAddress); } catch (e) { if (e instanceof pots.PotError) throw new Http(e.status, e.message); throw e; }
+  }
   else if (m === "GET" && p.startsWith("/api/prices/")) {
     const since = Number(url.searchParams.get("since") || 0);
     r = store.samples(decodeURIComponent(p.slice("/api/prices/".length)), Number.isFinite(since) ? since : 0);

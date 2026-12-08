@@ -21,8 +21,14 @@ async function main() {
   let keeper = process.env.KEEPER_PUBKEY || "";
   if (!keeper) { try { keeper = C.loadKeeper().publicKey.toBase58(); } catch {} }
   const stats = await computeStats({ maxAgeMs: 0 });
+  const apiCards = all.map(cards.toApiCard);
+  const livePots = apiCards.filter((c) => c.kind === "bet" && (c.status === "open" || c.status === "launched"));
+  if (livePots.length) {
+    const vaults = await C.retry("vaults", () => C.readClient().program.account.betVault.fetchMultiple(livePots.map((c) => c.pubkey)));
+    vaults.forEach((v, i) => { if (v) livePots[i].stakes = { yes: Number(v.yesTotal.toString()) / 1e6, no: Number(v.noTotal.toString()) / 1e6 }; });
+  }
   const snap = {
-    cards: all.map(cards.toApiCard), resolutions, samples, stats, statsCache: require("./stats.cjs").loadCache(),
+    cards: apiCards, resolutions, samples, stats, statsCache: require("./stats.cjs").loadCache(),
     config: { programId: C.PROGRAM_ID.toBase58(), usdcMint: C.USDC_MINT.toBase58(), rpcUrl: "https://api.devnet.solana.com", faucetUrl: C.FAUCET_URL, cluster: "devnet", keeper },
     exportedAt: new Date().toISOString(),
   };

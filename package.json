@@ -22,7 +22,8 @@
     "deploy:web": "node scripts/export-snapshot.cjs && vercel deploy --prod --yes",
     "publish": "node scripts/publish.cjs",
     "test:seed": "node scripts/test-seed-math.cjs",
-    "e2e:swap": "node scripts/e2e-swap.cjs"
+    "e2e:swap": "node scripts/e2e-swap.cjs",
+    "e2e:pot": "node scripts/e2e-pot.cjs"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.2.2",
