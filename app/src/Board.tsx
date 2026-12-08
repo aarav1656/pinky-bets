@@ -148,7 +148,7 @@ export function Board() {
           <h2 className="rule-title"><span>Score on the wall</span><small>{chat ? "this chat" : "linked players"}</small></h2>
           <div className="wall">
             {lb.error && !lb.data && <p className="note">The leaderboard is waiting on the server.</p>}
-            {lb.loaded && lb.data && lb.data.length === 0 && <p className="note">Nobody is on the wall yet. Link a wallet inside Telegram and your net shows here.</p>}
+            {lb.loaded && lb.data && lb.data.length === 0 && <p className="note">Nobody is on the wall yet. Stake a side and your net shows here.</p>}
             <ol>
               {(lb.data ?? []).slice(0, 10).map((r, i) => (
                 <li key={r.tgId} className={hub.publicKey?.toBase58() === r.pubkey ? "me" : ""}>
