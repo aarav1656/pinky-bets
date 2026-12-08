@@ -1,6 +1,6 @@
 # Pinky
 
-A friend pot becomes live pm-AMM liquidity at kickoff, so everyone else can trade the price while the game plays. The pot is the subsidy, and the scoreboard (ESPN, or Pyth for prices) settles it with the exact fields and transactions published. Live on Solana devnet at **https://pinky-lac.vercel.app**.
+A friend pot becomes live pm-AMM liquidity at kickoff, so everyone else can trade the price while the game plays. The pot is the subsidy, and the scoreboard (ESPN, or Pyth for prices) settles it with the exact fields and transactions published. Live on Solana devnet at **https://pinkypot.vercel.app**.
 
 ## What it does
 
@@ -13,11 +13,11 @@ A friend pot becomes live pm-AMM liquidity at kickoff, so everyone else can trad
 
 ## The judge's 60-second path
 
-1. Open https://pinky-lac.vercel.app in a browser. A burner wallet is created and funded in the page: Pinky's own sponsor sends 25 mUSDC and 0.01 SOL for fees in one transaction, no external faucet.
+1. Open https://pinkypot.vercel.app in a browser. A burner wallet is created and funded in the page: Pinky's own sponsor sends 25 mUSDC and 0.01 SOL for fees in one transaction, no external faucet.
 2. The Board lists the open house markets with pm-AMM prices read from chain, from a SOL price line to NFL, college football and Premier League games running through 2026-12-13.
 3. Open a market and buy YES or NO with 5 mUSDC: the transaction confirms in seconds, a Solscan link appears and the price moves.
 4. Press **Start a pot**, pick a SOL strike and a side: your burner signs one transaction and the pot is on the table. Five minutes later it trades as a pm-AMM market.
-5. Open a settled card: [Arsenal 1-1 Spurs, NO](https://pinky-lac.vercel.app/proof/4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL), [Lions 20 Falcons 12, YES](https://pinky-lac.vercel.app/proof/34bDvXTVGj2dunkfxWEHBSPRkZ4vLUnZRiKyxkRZ7Lhm), and the [bet vault settled end to end](https://pinky-lac.vercel.app/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y). Each shows the ESPN fields that decided it and the resolve and settle transactions. `/stats` counts wallets, trades and volume from chain, with every team wallet excluded and listed.
+5. Open a settled card: [Arsenal 1-1 Spurs, NO](https://pinkypot.vercel.app/proof/4eHiYCgfLzf7dmErN2yDEemkb4WVRgHVCWhLwgpNkipL), [Lions 20 Falcons 12, YES](https://pinkypot.vercel.app/proof/34bDvXTVGj2dunkfxWEHBSPRkZ4vLUnZRiKyxkRZ7Lhm), and the [bet vault settled end to end](https://pinkypot.vercel.app/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y). Each shows the ESPN fields that decided it and the resolve and settle transactions. `/stats` counts wallets, trades and volume from chain, with every team wallet excluded and listed.
 6. Run `pnpm e2e` to watch the full lifecycle on devnet: create, stake, launch, trade, resolve, settle, claim.
 
 ## How pm-AMM is used
@@ -69,7 +69,7 @@ Unit checks: `pnpm test:parse`, `pnpm test:cards`, `pnpm test:link`, `pnpm test:
 
 ## Evidence on devnet
 
-The end to end run creates a bet vault, takes Alice 70 YES and Bob 30 NO, launches it at 70 percent, lets Carol buy 20 mUSDC of YES (price 0.7004 to 0.8143), resolves from the final ESPN scoreboard (KC 17, LAR 10) through the same resolver module the keeper runs, settles, and pays out: Alice +24.00, Bob -30.00, Carol +5.80, both vaults at 0.0000. The resolution is stored and published at [/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y](https://pinky-lac.vercel.app/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y) with the ESPN fields that decided it and the resolve and settle transactions. With the winner mapped to the wrong side the same script fails four assertions (Alice -70.00).
+The end to end run creates a bet vault, takes Alice 70 YES and Bob 30 NO, launches it at 70 percent, lets Carol buy 20 mUSDC of YES (price 0.7004 to 0.8143), resolves from the final ESPN scoreboard (KC 17, LAR 10) through the same resolver module the keeper runs, settles, and pays out: Alice +24.00, Bob -30.00, Carol +5.80, both vaults at 0.0000. The resolution is stored and published at [/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y](https://pinkypot.vercel.app/proof/YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y) with the ESPN fields that decided it and the resolve and settle transactions. With the winner mapped to the wrong side the same script fails four assertions (Alice -70.00).
 
 - Bet vault `YUnj93yG5K7oniRANFNjeRewDJhHSN7wK3Udcy2H49Y`, market `8gRk17VWRSfgNjVpH7j4uBVYFNWvJPtjGFSdP42GiWSc`
 - [launchBetVault](https://solscan.io/tx/3Y9wPvpKrFXktZpQQUTm7HmCRHJfow99ryeRxz1wM9xX5dUqoWjqAwpz2annFxsPbRaFgLrfvumjL6G8bXpY8k1S?cluster=devnet), [swap](https://solscan.io/tx/YLzQ4E61P3HeYUWe67JQtfWJnDkDfQvvqxwiMK3kL2Bz3UyPMybZiiat7LWjsoVSEvKk9k9YpuPP3Lth4Xj7TBJ?cluster=devnet), [resolveBetVault](https://solscan.io/tx/661FgQoZV3jayZNwZQNKsqntMJMvVshQwhjxas5TY69UmYBbdrdaXrhXgRHw1Sv8QdzFk7fainBs6xnguzvjCHcf?cluster=devnet), [settleBetVault](https://solscan.io/tx/2KypGq1eAwZsfYaCJRBK6ZjojhqZG1QeP3ZUTyc2cEXcGM8uJeUnhx2qMVKLBnTvnu1SxiWwqunyjjCx4qo11dWf?cluster=devnet), [claimBet](https://solscan.io/tx/3A8G56KrsVcugFysz2EkyTdrnD6JseXxqhTbahHHS9jeJH3ezyc4NJgBxdgr5ZLyruabBXVQsYydD1SReXN6ajaB?cluster=devnet)
