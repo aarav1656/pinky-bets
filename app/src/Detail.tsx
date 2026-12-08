@@ -44,7 +44,8 @@ function Slip({ s, now }: { s: CardState; now: number }) {
   const price = s.winning === "yes" ? 1 : s.winning === "no" ? 0 : view && phase !== "commit" && phase !== "waiting" ? view.price : yesT + noT > 0 ? yesT / (yesT + noT) : 0.5;
   const stubAt = phase === "commit" && vault ? vault.commitEndTs.toNumber() : view ? view.endTs : vault ? vault.marketEndTs.toNumber() : card?.endTs ?? now;
   const stubLabel = phase === "commit" ? "until the pot closes" : whistle(card);
-  const share = cfg.miniAppUrl + "?startapp=" + s.pubkey;
+  const share = cfg.miniAppUrl ? cfg.miniAppUrl + "?startapp=" + s.pubkey : location.origin + "/m/" + s.pubkey;
+  const [copied, setCopied] = useState(false);
 
   const prices = usePoll(() => (s.marketPk ? api.prices(s.marketPk, 0) : Promise.resolve([])), 30000, [s.marketPk]);
 
@@ -73,7 +74,7 @@ function Slip({ s, now }: { s: CardState; now: number }) {
             </div>
           </div>
           <div className="slip-links">
-            <button type="button" className="linkbtn" onClick={() => navigator.clipboard?.writeText(share)}>Copy the Mini App link</button>
+            <button type="button" className="linkbtn" onClick={() => navigator.clipboard?.writeText(share).then(() => setCopied(true))}>{copied ? "Link copied" : "Copy the link"}</button>
             {(phase === "resolved" || phase === "void" || phase === "refund") && <Link to={"/proof/" + s.pubkey} className="linkbtn">See the proof</Link>}
           </div>
         </div>

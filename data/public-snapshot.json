@@ -119,6 +119,57 @@
    "sourceLabel": "ESPN"
   },
   {
+   "pubkey": "38DeFy1RmbfFvLEYMLnVhwAwxySqDPn7g7BHuJ4jByBg",
+   "kind": "bet",
+   "market": "94GZy3sHz2KMcfWMyWzrjoNV7hWdVMjeCStERD2mWi3x",
+   "name": "Chiefs beat Rams (e2e)",
+   "descriptor": {
+    "kind": "sports",
+    "league": "nfl",
+    "eventId": "401873096",
+    "pickTeamId": "12",
+    "pickName": "Kansas City Chiefs",
+    "sport": "NFL"
+   },
+   "endTs": 1796707492,
+   "commitEndTs": 1796707072,
+   "status": "resolved",
+   "winningSide": "yes",
+   "chatId": null,
+   "messageId": null,
+   "creatorTg": null,
+   "createTx": "yQ1KPfXtSGYZYBZhuqMnW71YLkzceeuAx8x3Ujaua8rZ7c7URDME6nNxHaaMn2F8ok1KCx8TzZAYzihovCGo7Xd",
+   "createdAt": 1796707569,
+   "sourceLabel": "ESPN"
+  },
+  {
+   "pubkey": "Gk77CpL6KknNWuKRfkWqfKmh7ZRec6JyGy6mmrey4SUx",
+   "kind": "bet",
+   "market": null,
+   "name": "Viking FK beat Feyenoord Rotterdam Dec 8",
+   "descriptor": {
+    "kind": "sports",
+    "league": "ucl",
+    "eventId": "401915290",
+    "pickTeamId": "510",
+    "pickName": "Viking FK"
+   },
+   "endTs": 1796758500,
+   "commitEndTs": 1796751900,
+   "status": "open",
+   "winningSide": null,
+   "chatId": null,
+   "messageId": null,
+   "creatorTg": null,
+   "createTx": "3D5nG86UD36XCgr5bq4ftMdFJHtb1Ai36rJNPhNvGMKip78dTcQQo1zwdWC4Q1oGiQYYf9zDs1Ppf6eeL3vPeZFL",
+   "createdAt": 1796707499,
+   "sourceLabel": "ESPN",
+   "stakes": {
+    "yes": 5,
+    "no": 11.76
+   }
+  },
+  {
    "pubkey": "FvpM4Saw7N8Wkn7XTi6Caqrk2h7PywxrdnhFFenuzfzS",
    "kind": "bet",
    "market": null,
@@ -139,6 +190,33 @@
    "creatorTg": null,
    "createTx": "3jFLoBBych2fENWDPJbcZk9JWodLUDxRuMVEYQHMF3ZMrtZm2fXPLpmNr2Syj1XbTVh5XUHpUHMhMCCRc27bTs2T",
    "createdAt": 1796706990,
+   "sourceLabel": "ESPN",
+   "stakes": {
+    "yes": 5,
+    "no": 9.11
+   }
+  },
+  {
+   "pubkey": "Hf5aSGJ4ADJJNxSkmVsBCXSgcZW4p1zbVcXc5XQmhNyg",
+   "kind": "bet",
+   "market": null,
+   "name": "Hawks beat Boston Celtics Dec 9",
+   "descriptor": {
+    "kind": "sports",
+    "league": "nba",
+    "eventId": "401937079",
+    "pickTeamId": "1",
+    "pickName": "Hawks"
+   },
+   "endTs": 1796781600,
+   "commitEndTs": 1796774400,
+   "status": "open",
+   "winningSide": null,
+   "chatId": null,
+   "messageId": null,
+   "creatorTg": null,
+   "createTx": "s8AhQbEY2CSLwHEouNrd4MKb5JeWuDbegFdVJ4CBhsnALgBEnFSb8yijV1dAm5V3685YgXPjH5oxb4mEfrJoojs",
+   "createdAt": 1796707410,
    "sourceLabel": "ESPN",
    "stakes": {
     "yes": 5,
@@ -437,6 +515,43 @@
     "resolve": "23fZGQktLJNFDt8AcFLHRKYqZoh5r4sE4cp5dt95ubuWaniprMmrRxtiCf3YkLvL7r8pqrJ9rEtN1Mz6m8WP6DL9"
    },
    "resolvedAt": 1796703971
+  },
+  "38DeFy1RmbfFvLEYMLnVhwAwxySqDPn7g7BHuJ4jByBg": {
+   "descriptor": {
+    "kind": "sports",
+    "league": "nfl",
+    "eventId": "401873096",
+    "pickTeamId": "12",
+    "pickName": "Kansas City Chiefs",
+    "sport": "NFL"
+   },
+   "side": "yes",
+   "proof": {
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096",
+    "status": "STATUS_FINAL",
+    "completed": true,
+    "teams": [
+     {
+      "abbr": "LAR",
+      "score": 10,
+      "winner": false
+     },
+     {
+      "abbr": "KC",
+      "score": 17,
+      "winner": true
+     }
+    ],
+    "score": "LAR 10 | KC 17 winner",
+    "picked": "12",
+    "reads": 2,
+    "gapMs": 60000
+   },
+   "txs": {
+    "resolve": "3a8fxQkZis6AbpfCWpZAVnthe2bTrqVkSevP3dnkqZXEzrrKZuv1wGTm2ofyVkLRMtNdSfoQ9foXU6uHLKCjU4XK",
+    "settle": "3PoDZu1Ls3MipvGzhM1AJnB5J4A2C6rEeBHQ8AtV4LfJx48bSyemXyzn5gAjcLG172TrjHHEZtEiZFKjCL45dB89"
+   },
+   "resolvedAt": 1796707569
   }
  },
  "samples": {
@@ -2428,6 +2543,34 @@
    {
     "ts": 1796707140,
     "price": 0.7256337302458116
+   },
+   {
+    "ts": 1796707213,
+    "price": 0.509227071848569
+   },
+   {
+    "ts": 1796707300,
+    "price": 0.5092315950396546
+   },
+   {
+    "ts": 1796707367,
+    "price": 0.5092350829542214
+   },
+   {
+    "ts": 1796707440,
+    "price": 0.5092388877233688
+   },
+   {
+    "ts": 1796707470,
+    "price": 0.5092404526910903
+   },
+   {
+    "ts": 1796707556,
+    "price": 0.5092449433432535
+   },
+   {
+    "ts": 1796707619,
+    "price": 0.5092482371649591
    }
   ],
   "Gdo6URMLuq8uCi2QBpoRQLigXAno3GWQ21X2a5TFQP8x": [
@@ -3510,6 +3653,34 @@
    {
     "ts": 1796707140,
     "price": 0.733735857371193
+   },
+   {
+    "ts": 1796707213,
+    "price": 0.7337652583606414
+   },
+   {
+    "ts": 1796707300,
+    "price": 0.7338003122811956
+   },
+   {
+    "ts": 1796707367,
+    "price": 0.7338273184988604
+   },
+   {
+    "ts": 1796707440,
+    "price": 0.733856753758872
+   },
+   {
+    "ts": 1796707470,
+    "price": 0.7338688536399673
+   },
+   {
+    "ts": 1796707556,
+    "price": 0.7339035502988707
+   },
+   {
+    "ts": 1796707619,
+    "price": 0.7339289773467009
    }
   ],
   "GMTpxrWr4afUmfdZxHLvVgfBvnX5FV5okWCLqb2rKQ4Q": [
@@ -4592,6 +4763,34 @@
    {
     "ts": 1796707140,
     "price": 0.6354697664815494
+   },
+   {
+    "ts": 1796707213,
+    "price": 0.6354817613311277
+   },
+   {
+    "ts": 1796707300,
+    "price": 0.6354960607222457
+   },
+   {
+    "ts": 1796707367,
+    "price": 0.6355070759815444
+   },
+   {
+    "ts": 1796707440,
+    "price": 0.6355190807386091
+   },
+   {
+    "ts": 1796707470,
+    "price": 0.635524015124902
+   },
+   {
+    "ts": 1796707556,
+    "price": 0.635538163351431
+   },
+   {
+    "ts": 1796707619,
+    "price": 0.6465600630849013
    }
   ],
   "5fZEST2pbxxchpzrAaak56vej163Ku3Qps97ys3PBc4": [
@@ -5674,6 +5873,34 @@
    {
     "ts": 1796707140,
     "price": 0.5183067692964793
+   },
+   {
+    "ts": 1796707213,
+    "price": 0.5183084010601303
+   },
+   {
+    "ts": 1796707300,
+    "price": 0.5183103463347594
+   },
+   {
+    "ts": 1796707367,
+    "price": 0.518311844842521
+   },
+   {
+    "ts": 1796707440,
+    "price": 0.5183134779638883
+   },
+   {
+    "ts": 1796707470,
+    "price": 0.5183141492363474
+   },
+   {
+    "ts": 1796707556,
+    "price": 0.5183160739599102
+   },
+   {
+    "ts": 1796707619,
+    "price": 0.5183174843169838
    }
   ],
   "4FeoNAKp2Vgp1PgmFWtwvcDZegFLuhtFkSSeS2sYc8EG": [
@@ -6756,6 +6983,34 @@
    {
     "ts": 1796707140,
     "price": 0.5536453803833831
+   },
+   {
+    "ts": 1796707213,
+    "price": 0.5536493725557952
+   },
+   {
+    "ts": 1796707300,
+    "price": 0.5536541315145489
+   },
+   {
+    "ts": 1796707367,
+    "price": 0.5536577973231013
+   },
+   {
+    "ts": 1796707440,
+    "price": 0.5536617922684519
+   },
+   {
+    "ts": 1796707470,
+    "price": 0.5536634342855296
+   },
+   {
+    "ts": 1796707556,
+    "price": 0.5536681422366744
+   },
+   {
+    "ts": 1796707619,
+    "price": 0.5536715918710365
    }
   ]
  },
@@ -6770,6 +7025,7 @@
    "62ZkG8uGm7B9JSfKPNcLxc15XbnkwkA1RDx64FJotycx",
    "3u4QART5NUUYqXitpbATQ6rEpottrP4G5iahoPXiCRiR",
    "4T7kdTeKmXi3nTormaEXb32joCJUsVw83c6ykBFs9nuh",
+   "Fz37S4dTKoKU67xjvCTAehPtZR4bZf324deLsZ4JSAxk",
    "9gcb6pV5ZugRLevxRwYSk1E6GgebXBXbcP3ro9VDpCtn",
    "3t7EWsFRFwfAFcJsxbvQjw7LApnifRk9HqqHnpDa3xhG",
    "8RqWJmcwGYrmhH5reBVCRPJuNALF2vRUcyPUGr7njrQQ",
@@ -6777,11 +7033,11 @@
    "H8PJAixtP1gf1o4KcQb2LJSwnNGdTVxAiZQL2jmio4Uv",
    "FvFZ1UqnauHUJ3TZUmMt8crB9iujVrp1832Zc58T3S3K"
   ],
-  "computedFromChainAt": "2026-12-08T05:20:45.986Z",
-  "slot": 530715600,
-  "accounts": 13,
-  "transactions": 42,
-  "teamActionsExcluded": 23
+  "computedFromChainAt": "2026-12-08T05:28:20.784Z",
+  "slot": 530717488,
+  "accounts": 17,
+  "transactions": 56,
+  "teamActionsExcluded": 32
  },
  "statsCache": {
   "txs": {
@@ -6957,6 +7213,67 @@
      "dir": "usdcToNo",
      "buyMicro": 1000000
     }
+   ],
+   "3FqNC3WGYKafUTeYUJirmAFr3qY5asvjQhNTYeBruBhKWJpSehChCMe4jT9TXxDV9jnF4U5T6efzbRdmyXhG68NC": [],
+   "4dcjjJuwyaT61B5hR4a4yd2ESrU1zzP3kNDhk2zDwXi8wBG22onZyqGTqtpYJ88QAkq3kpUuZgfFzYx4LC9UnuWm": [],
+   "3PoDZu1Ls3MipvGzhM1AJnB5J4A2C6rEeBHQ8AtV4LfJx48bSyemXyzn5gAjcLG172TrjHHEZtEiZFKjCL45dB89": [],
+   "3a8fxQkZis6AbpfCWpZAVnthe2bTrqVkSevP3dnkqZXEzrrKZuv1wGTm2ofyVkLRMtNdSfoQ9foXU6uHLKCjU4XK": [],
+   "2zCxbEhv9zN78cw4jYeCDLzVvAeBhqQckWhNdKBDQDVt8AVdRLKJvfeeUa6h2esB6YY9iGZ5d2Tddion5PkwSd2V": [],
+   "32rwmo9N1DpW7uZYeY85VBaKqq8WWnvzt21wgJxfLBFGhLHUdWM6rugiZaeLwGZeudnnaebzMgwF8F8N1aq4BKRF": [
+    {
+     "w": "3u4QART5NUUYqXitpbATQ6rEpottrP4G5iahoPXiCRiR",
+     "k": "commit"
+    }
+   ],
+   "38ucqVaQv9aMbQt9H3qqZ9VRekvyxrkqMtR4DjMiUcDzyf2rKo6FQ7uKdB5krxQ8NrRn2J9PAqLTH6SwMaEPvqrc": [
+    {
+     "w": "62ZkG8uGm7B9JSfKPNcLxc15XbnkwkA1RDx64FJotycx",
+     "k": "commit"
+    }
+   ],
+   "yQ1KPfXtSGYZYBZhuqMnW71YLkzceeuAx8x3Ujaua8rZ7c7URDME6nNxHaaMn2F8ok1KCx8TzZAYzihovCGo7Xd": [],
+   "yyBoFKFcsQ7BSRDiZMwNHvtcgRKvs6h5MrqzXfv6BHUQy9JTUVjgpB2p6RxKF7uajVztCEUnf6JzzBDrL6khuLS": [],
+   "53ZkHjrCuQU7jGLdNdKNMo6h8f98XcXAdwTjuXBnJGV3LcG1RYBFXxDwNvawwSLfbz3gej2nWqCX4zNdhMyza7Zv": [
+    {
+     "w": "4T7kdTeKmXi3nTormaEXb32joCJUsVw83c6ykBFs9nuh",
+     "k": "swap",
+     "dir": "usdcToYes",
+     "buyMicro": 20000000
+    }
+   ],
+   "59ks2egJBnMSoWbsnZHb47fURi4vwAYeTJbaafrc5iRCkZKz7Z3TbRss4zCJzR7RGoho9rZZKNXSXoS5mrcaGGVK": [
+    {
+     "w": "Fz37S4dTKoKU67xjvCTAehPtZR4bZf324deLsZ4JSAxk",
+     "k": "commit"
+    }
+   ],
+   "3D5nG86UD36XCgr5bq4ftMdFJHtb1Ai36rJNPhNvGMKip78dTcQQo1zwdWC4Q1oGiQYYf9zDs1Ppf6eeL3vPeZFL": [
+    {
+     "w": "9gcb6pV5ZugRLevxRwYSk1E6GgebXBXbcP3ro9VDpCtn",
+     "k": "commit"
+    },
+    {
+     "w": "9gcb6pV5ZugRLevxRwYSk1E6GgebXBXbcP3ro9VDpCtn",
+     "k": "commit"
+    }
+   ],
+   "s8AhQbEY2CSLwHEouNrd4MKb5JeWuDbegFdVJ4CBhsnALgBEnFSb8yijV1dAm5V3685YgXPjH5oxb4mEfrJoojs": [
+    {
+     "w": "9gcb6pV5ZugRLevxRwYSk1E6GgebXBXbcP3ro9VDpCtn",
+     "k": "commit"
+    },
+    {
+     "w": "9gcb6pV5ZugRLevxRwYSk1E6GgebXBXbcP3ro9VDpCtn",
+     "k": "commit"
+    }
+   ],
+   "397RL66NPx3jGUCi6xZyGS4rsgCRBb32e3y9EL5N6THQH7EozquYcpHqgiB5n4Ex2QPHgVAgZ8JDzLsNPTNVZXLd": [
+    {
+     "w": "4T7kdTeKmXi3nTormaEXb32joCJUsVw83c6ykBFs9nuh",
+     "k": "swap",
+     "dir": "usdcToYes",
+     "buyMicro": 3000000
+    }
    ]
   },
   "addr": {
@@ -7013,6 +7330,7 @@
     "3QMi2NCnAriTTxUReT6k1aJoq6bbUHa1geBryTXJv3E7bAcPtcnDWiV8P2BG8PwbjR4v7pPfSLDtR1dAoUetESsJ"
    ],
    "GMTpxrWr4afUmfdZxHLvVgfBvnX5FV5okWCLqb2rKQ4Q": [
+    "397RL66NPx3jGUCi6xZyGS4rsgCRBb32e3y9EL5N6THQH7EozquYcpHqgiB5n4Ex2QPHgVAgZ8JDzLsNPTNVZXLd",
     "5TAHnZwtLpX4c7a8RQtfiQ2VuzwvyTvT9ciwcsmUMSipnhzZ9N5B99fUqTZDxTRKZwoQfFaovGieNhJZ5n5ns3BR"
    ],
    "5fZEST2pbxxchpzrAaak56vej163Ku3Qps97ys3PBc4": [
@@ -7031,6 +7349,30 @@
    "Ds3QnNC9tuCCy3vTxwoQTEuq5Nr4KELPaKXRQ3XVeHQj": [
     "4dX8RxFfJRhqFV56x6EivkWTEkpsEEjEx9WNnXu4j2FUydzfNevXjUpudUQotWKFCfutopuZTTfcL7Nun58Hkbaq",
     "3LhGGVUehgtNgNP123jYdvGSzjjtqvzbb6fwYeQsZDyyMcWEFkKeB7433DktiKJSkKHkzoaKWpe9V9nqeyMUN7w3"
+   ],
+   "38DeFy1RmbfFvLEYMLnVhwAwxySqDPn7g7BHuJ4jByBg": [
+    "3FqNC3WGYKafUTeYUJirmAFr3qY5asvjQhNTYeBruBhKWJpSehChCMe4jT9TXxDV9jnF4U5T6efzbRdmyXhG68NC",
+    "4dcjjJuwyaT61B5hR4a4yd2ESrU1zzP3kNDhk2zDwXi8wBG22onZyqGTqtpYJ88QAkq3kpUuZgfFzYx4LC9UnuWm",
+    "3PoDZu1Ls3MipvGzhM1AJnB5J4A2C6rEeBHQ8AtV4LfJx48bSyemXyzn5gAjcLG172TrjHHEZtEiZFKjCL45dB89",
+    "3a8fxQkZis6AbpfCWpZAVnthe2bTrqVkSevP3dnkqZXEzrrKZuv1wGTm2ofyVkLRMtNdSfoQ9foXU6uHLKCjU4XK",
+    "2zCxbEhv9zN78cw4jYeCDLzVvAeBhqQckWhNdKBDQDVt8AVdRLKJvfeeUa6h2esB6YY9iGZ5d2Tddion5PkwSd2V",
+    "32rwmo9N1DpW7uZYeY85VBaKqq8WWnvzt21wgJxfLBFGhLHUdWM6rugiZaeLwGZeudnnaebzMgwF8F8N1aq4BKRF",
+    "38ucqVaQv9aMbQt9H3qqZ9VRekvyxrkqMtR4DjMiUcDzyf2rKo6FQ7uKdB5krxQ8NrRn2J9PAqLTH6SwMaEPvqrc",
+    "yQ1KPfXtSGYZYBZhuqMnW71YLkzceeuAx8x3Ujaua8rZ7c7URDME6nNxHaaMn2F8ok1KCx8TzZAYzihovCGo7Xd"
+   ],
+   "94GZy3sHz2KMcfWMyWzrjoNV7hWdVMjeCStERD2mWi3x": [
+    "yyBoFKFcsQ7BSRDiZMwNHvtcgRKvs6h5MrqzXfv6BHUQy9JTUVjgpB2p6RxKF7uajVztCEUnf6JzzBDrL6khuLS",
+    "3PoDZu1Ls3MipvGzhM1AJnB5J4A2C6rEeBHQ8AtV4LfJx48bSyemXyzn5gAjcLG172TrjHHEZtEiZFKjCL45dB89",
+    "3a8fxQkZis6AbpfCWpZAVnthe2bTrqVkSevP3dnkqZXEzrrKZuv1wGTm2ofyVkLRMtNdSfoQ9foXU6uHLKCjU4XK",
+    "53ZkHjrCuQU7jGLdNdKNMo6h8f98XcXAdwTjuXBnJGV3LcG1RYBFXxDwNvawwSLfbz3gej2nWqCX4zNdhMyza7Zv",
+    "2zCxbEhv9zN78cw4jYeCDLzVvAeBhqQckWhNdKBDQDVt8AVdRLKJvfeeUa6h2esB6YY9iGZ5d2Tddion5PkwSd2V"
+   ],
+   "Gk77CpL6KknNWuKRfkWqfKmh7ZRec6JyGy6mmrey4SUx": [
+    "59ks2egJBnMSoWbsnZHb47fURi4vwAYeTJbaafrc5iRCkZKz7Z3TbRss4zCJzR7RGoho9rZZKNXSXoS5mrcaGGVK",
+    "3D5nG86UD36XCgr5bq4ftMdFJHtb1Ai36rJNPhNvGMKip78dTcQQo1zwdWC4Q1oGiQYYf9zDs1Ppf6eeL3vPeZFL"
+   ],
+   "Hf5aSGJ4ADJJNxSkmVsBCXSgcZW4p1zbVcXc5XQmhNyg": [
+    "s8AhQbEY2CSLwHEouNrd4MKb5JeWuDbegFdVJ4CBhsnALgBEnFSb8yijV1dAm5V3685YgXPjH5oxb4mEfrJoojs"
    ]
   }
  },
@@ -7042,5 +7384,5 @@
   "cluster": "devnet",
   "keeper": "H3J6ayFKuxTvnDkAy3LUxuL9sngBYK5AxYozC8jsnFr9"
  },
- "exportedAt": "2026-12-08T05:20:46.152Z"
+ "exportedAt": "2026-12-08T05:28:20.867Z"
 }

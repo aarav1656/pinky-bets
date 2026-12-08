@@ -11,7 +11,7 @@ export const cfg = {
   faucetUrl: "https://pm-amm-devnet.vercel.app/api/faucet",
   apiBase: (import.meta.env.VITE_API_BASE as string | undefined) || "",
   botUsername: "pinkybet_bot",
-  miniAppUrl: "https://t.me/pinkybet_bot/app",
+  miniAppUrl: "", // set by /api/config only when a bot is running
   keeper: "",
 };
 

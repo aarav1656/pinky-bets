@@ -174,7 +174,7 @@ function buildBot(opts = {}) {
     const draft = {
       ...base, step: "confirm", name: C.betName(parsed), commitEndTs: kickoff, marketEndTs: kickoff + S.GAME_WINDOW[league],
       descriptor: { kind: "sports", league, eventId: event.eventId, pickTeamId, pickName },
-      yesMeaning: pickName + " win" + (/^(epl|laliga)$/.test(league) ? " in 90 minutes (a draw is NO)" : ""),
+      yesMeaning: pickName + " win" + (/^(epl|laliga|ucl)$/.test(league) ? " in 90 minutes (a draw is NO)" : ""),
     };
     saveDraft(draft);
     return send(chatId, C.renderDraft(draft, co()), replyOpts);

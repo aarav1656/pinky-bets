@@ -4,7 +4,7 @@ A friend pot becomes live pm-AMM liquidity at kickoff, so everyone else can trad
 
 ## What it does
 
-- **Start a pot from the browser.** Pick an upcoming ESPN game or a SOL strike, a side and 5 to 20 mUSDC. Pinky's pot host takes the other side at the source's own odds, both stakes land in one transaction, and the pot is on the home page at once. The keeper launches it as a live pm-AMM market at kickoff (SOL pots five minutes after opening).
+- **Start a pot from the browser.** Pick an upcoming ESPN game (Champions League, Premier League, La Liga, NFL, college football, NBA) or a SOL strike, a side and 5 to 20 mUSDC. Pinky's pot host takes the other side, priced from the ESPN moneyline or the SOL spot within 25 to 75 percent, both stakes land in one transaction, and the pot is on the home page at once. The keeper launches it as a live pm-AMM market at kickoff (SOL pots five minutes after opening).
 - **A live house board.** Real games and a SOL price line, each a pm-AMM market priced from the de-vigged DraftKings moneyline or the Pyth spot, with prices recomputed from chain.
 - **Buy a side.** YES or NO from your wallet: one transaction, a Solscan link, your position on the card.
 - **The chat trades the live price.** The pool reprices with every swap while the score moves, until the final whistle.

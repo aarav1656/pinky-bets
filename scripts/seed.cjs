@@ -16,7 +16,7 @@ const USDC_FLOOR = 120;                  // keeper mUSDC stays above this
 const SOL_FLOOR = 0.04;
 const SOL_END = Date.UTC(2026, 11, 7, 20, 0, 0) / 1000;
 const HACK_END = Date.UTC(2026, 11, 8, 21, 0, 0) / 1000;
-const LEAGUE_LABEL = { nfl: "NFL", cfb: "CFB", nba: "NBA", epl: "EPL", laliga: "La Liga" };
+const LEAGUE_LABEL = { nfl: "NFL", cfb: "CFB", nba: "NBA", epl: "EPL", laliga: "La Liga", ucl: "UCL" };
 
 const clampBps = (p) => Math.min(9900, Math.max(100, Math.round(p * 10000)));
 const dayLabel = (ts) => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" }).format(new Date(ts * 1000));
@@ -52,7 +52,7 @@ function planSports(ev, nowTs) {
   const pickHome = b.home >= b.away;
   const [pick, other] = pickHome ? [home, away] : [away, home];
   const p = pickHome ? b.home : b.away;
-  const soccer = ev.league === "epl" || ev.league === "laliga";
+  const soccer = S.SPORTS[ev.league][0] === "soccer";
   const label = (t) => t.short || t.name;
   let name = label(pick) + " beat " + label(other) + " " + dayLabel(kickoff) + (soccer ? " (90 min)" : "");
   if (bytes(name) > NAME_MAX) name = (pick.abbr || label(pick)) + " beat " + (other.abbr || label(other)) + " " + dayLabel(kickoff) + (soccer ? " (90 min)" : "");
